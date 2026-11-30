@@ -2,24 +2,25 @@
 % Please edit documentation in R/thesis.R
 \name{thesis_word}
 \alias{thesis_word}
-\title{Gera a tese em formato Word}
+\title{Render the thesis as a Word document}
 \usage{
 thesis_word(...)
 }
 \arguments{
-\item{...}{Argumentos adicionais passados para
+\item{...}{Further arguments passed to
 \code{\link[bookdown]{word_document2}}.}
 }
 \value{
-Um documento Word
+A Word document.
 }
 \description{
-Função usada no campo \code{output} do cabeçalho YAML do arquivo Rmd
-principal para gerar uma versão Microsoft Word da tese.
+Output format for the \code{output} field of the YAML header of the main
+Rmd file. It builds a Microsoft Word version of the thesis. Citations
+follow the same ABNT style as \code{\link{thesis_pdf}}.
 }
 \examples{
 \dontrun{
-# No cabeçalho YAML:
+# In the YAML header:
 # output:
 #   ufprdown::thesis_word: default
 }

@@ -3,21 +3,22 @@
 
 Pacote R para escrever teses, dissertações e Trabalhos de Conclusão de Curso na UFPR usando R Markdown e bookdown.
 
-O **ufprdown** usa o [bookdown](https://bookdown.org/) e a classe LaTeX oficial **ppginf.cls** do [PPGInf/UFPR](https://www.prppg.ufpr.br/site/ppginf/) para gerar documentos no formato exigido pela Universidade Federal do Paraná, com código R embutido para análises e figuras reprodutíveis.
+O **ufprdown** usa o [bookdown](https://bookdown.org/) e a classe LaTeX **ppginf.cls**, derivada da classe do [PPGInf/UFPR](https://www.prppg.ufpr.br/site/ppginf/), para gerar documentos no formato do Manual de normalização de documentos científicos da UFPR (2ª ed., 2024, normas ABNT), com código R embutido para análises e figuras reprodutíveis.
 
-O arquivo **ppginf.cls** é o template oficial do PPGInf/UFPR e não deve ser modificado (margens, capa, folha de rosto, listas, numeração). O pacote inclui uma cópia idêntica; personalizações devem ser feitas apenas no YAML, em `template.tex` ou em `setup/packages.tex`.
+O arquivo **ppginf.cls** define margens, capa, folha de rosto, listas e numeração conforme o manual da UFPR, e `setup/abnt-ufpr.tex` define legendas, listas de ilustrações e alíneas. Personalizações devem ser feitas no YAML ou em `setup/packages.tex`.
 
 ---
 
 ## Funcionalidades
 
-- **PDF** no padrão UFPR (ppginf.cls)
+- **PDF** no padrão UFPR (ppginf.cls), compilado com pdfLaTeX
 - **HTML** (gitbook) para leitura no navegador
 - **Word** e **epub** para revisão e leitura em outros dispositivos
 - Modos **defesa** e **final** (espaçamento e elementos pré-textuais configuráveis)
 - Tipos de documento: Tese, Dissertação, Trabalho de Conclusão de Curso, Qualificação
 - Capa com imagem de fundo personalizável
-- Bibliografia com estilo configurável (CSL) e referências em português (apalike-ptbr)
+- Citações (NBR 10520:2023) e referências (NBR 6023:2018) no padrão ABNT/UFPR, pelo estilo `csl/abnt-ufpr.csl`
+- Título em inglês, legendas "FIGURA 1 – TÍTULO", linhas `\fonte{}`, `\nota{}` e `\legenda{}`, tabelas com continuação e modelo de declaração de uso de inteligência artificial
 
 ---
 
@@ -29,7 +30,7 @@ O arquivo **ppginf.cls** é o template oficial do PPGInf/UFPR e não deve ser mo
 
 **Template Base (LaTeX):**
 - Classe **ppginf.cls**: Criada pelo Prof. Carlos A. Maziero (maziero@inf.ufpr.br) — DInf/UFPR.
-- **Fontes originais da classe:** Disponíveis em seu [Wiki](http://wiki.inf.ufpr.br/maziero/doku.php?id=software:latex) e no repositório do [GitLab C3SL](https://gitlab.c3sl.ufpr.br/maziero/tese).
+- **Fontes originais da classe:** Disponíveis em seu [Wiki](https://wiki.inf.ufpr.br/maziero/doku.php?id=software:latex) e no repositório do [GitLab C3SL](https://git.c3sl.ufpr.br/maziero/tese).
 - **Aprimoramentos do ufprdown:** O pacote R *ufprdown* utiliza a base estrutural desenhada pelo professor Maziero e **soluciona de forma automatizada (via R/Pandoc)** diversas pendências listadas no repositório original da classe, tais como:
   - Geração automatizada das listas de símbolos e abreviações (diretamente geridas via YAML e Markdown);
   - Inteligência fluida no posicionamento de Ficha Catalográfica e Folhas de Aprovação dependendo do "modo final" x "modo defesa";
@@ -53,7 +54,8 @@ Por favor, instale a versão completa para o seu sistema:
 
 Demais pré-requisitos:
 - R ≥ 3.5.0
-- [Pandoc](https://pandoc.org) ≥ 2.0
+- [Pandoc](https://pandoc.org) ≥ 2.19.1
+- O PDF é compilado com **pdfLaTeX**; XeLaTeX e LuaLaTeX não são aceitos, e as citações são sempre processadas pelo pandoc (sem `natbib` ou `biblatex`)
 
 ```r
 install.packages(c("bookdown", "knitr", "rmarkdown"))
@@ -97,11 +99,13 @@ index.Rmd                 # Principal (YAML + introdução)
 99-anexo.Rmd
 _bookdown.yml             # Ordem dos arquivos e rótulos em PT
 template.tex              # Template LaTeX (Pandoc → ppginf)
-ppginf.cls                # Classe UFPR (não modificar)
+ppginf.cls                # Classe UFPR
+setup/abnt-ufpr.tex       # Legendas, listas e alíneas no padrão ABNT/UFPR
 setup/packages.tex        # Pacotes LaTeX adicionais
 setup/fundo-capa.png      # Imagem da capa
 bib/thesis.bib, references.bib, pkgs.bib
-csl/apa.csl
+csl/abnt-ufpr.csl         # Citações e referências ABNT/UFPR
+98-declaracao-ia.Rmd      # Declaração de uso de IA (opcional)
 lista_siglas.tex, lista_simbolos.tex
 apalike-ptbr.bst
 Ficha_Catalografica.pdf, aprovacao.pdf
@@ -117,14 +121,17 @@ No cabeçalho do `index.Rmd`:
 |-------|-----------|
 | `author`, `advisor`, `coadvisor` | Autoria |
 | `institution`, `inst_short`, `field`, `local`, `date_year` | Instituição e ano |
-| `doc_type`, `level`, `degree`, `course` | Tipo (Tese/Dissertação/Trabalho de Conclusão de Curso) e programa |
+| `doc_type`, `degree`, `course` | Tipo (Tese/Dissertação/Trabalho de Conclusão de Curso) e programa |
 | `final_mode` | Versão defesa (`false`) vs. versão final pós-defesa (`true`) |
-| `title`, `abstract`, `foreignabstract` | Título e resumos |
+| `title`, `title_en`, `abstract`, `foreignabstract` | Título, título em inglês e resumos |
 | `palavras-chave`, `keywords` | Palavras-chave PT/EN |
 | `font-family` | Tipo de fonte para a redação do trabalho (`'Times New Roman'` ou `'Arial'`) |
 | `coverimage`, `descr` | Capa e descrição na folha de rosto |
-| `element_names_up` | Define o rótulo de elementos textuais principais (Figura, Tabela, Apêndice, Anexo, Listas e Sumário) em caixa alta (`true` ou `false`). Padrão: `true` |
-| `fig_caption_position` | Define a posição do título das imagens, quadros e tabelas (`top` ou `bottom`) |
+| `element_names_up` | Prefixo das legendas e das entradas das listas em caixa alta, "FIGURA 1" (`true`, padrão), ou só com a inicial, "Figura 1" (`false`). Sumário, listas, apêndices e anexos ficam sempre em maiúsculas |
+| `sector`, `advisor_label`, `coadvisor_label` | Setor e rótulos de orientação na folha de rosto |
+| `numbering_by_chapter` | Numera figuras, tabelas e quadros por capítulo (`true`) ou em sequência única (`false`, padrão) |
+| `line_stretch` | Fator de entrelinha do texto; sem o campo, usa 1,5 |
+| `data_doi` | DOI dos dados de pesquisa depositados na Base de Dados Científicos da UFPR |
 | `thanks`, `dedication` | Agradecimentos e dedicatória (só em modo final) |
 | `bibliography`, `csl` | Arquivos .bib e estilo de citação |
 
@@ -135,7 +142,7 @@ Lista completa e exemplos estão na vignette: `vignette("ufprdown", package = "u
 ## Versão defesa vs. final
 
 - **defesa** (`final_mode: false`): espaçamento 1,5; sem ficha catalográfica, folha de aprovação, dedicatória ou agradecimentos. Documento preparado para a primeira entrega pra banca.
-- **final** (`final_mode: true`): espaçamento simples; inclui todos os elementos pré-textuais e de assinatura necessários pós-banca.
+- **final** (`final_mode: true`): mesmo espaçamento 1,5; inclui todos os elementos pré-textuais e de assinatura necessários pós-banca.
 
 Nos campos `thanks` e `dedication`, não use `| ` no início de cada linha (o Pandoc gera lista e ocorre erro "Lonely \item" no LaTeX). Use apenas quebra de linha após o `|`:
 

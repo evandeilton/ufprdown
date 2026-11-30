@@ -1,32 +1,32 @@
 # Revisão de Literatura {#revisao}
 
 Este capítulo apresenta uma revisão da literatura sobre modelos de regressão
-beta e suas extensões. Use **citações no texto** com `@autor2020` ou
-`[@autor2020]` e **referências a tabelas/quadros** com `\@ref(tab:label)` ou
-`\@ref(qua:label)`.
+beta e suas extensões. Use citações no texto com `@autor2020` ou
+`[@autor2020]` e referências a tabelas e quadros com `\@ref(tab:rotulo)`.
 
-## Modelos de Regressão Beta na Literatura
+## Modelos de regressão beta na literatura
 
 A regressão beta foi proposta por @ferrari2004beta como alternativa para
 modelar variáveis contínuas no intervalo $(0,1)$. A definição formal utilizada
-neste trabalho está na Definição \@ref(def:defbeta) do Capítulo \@ref(fundamentacao).
+neste trabalho está na Definição \@ref(def:defbeta) da Seção \@ref(fundamentacao).
 
-## Modelos Beta com Efeitos Aleatórios
+## Modelos beta com efeitos aleatórios
 
 A extensão com efeitos aleatórios está ligada à verossimilhança marginal
 (Equação \@ref(eq:veross-marg)) e a métodos de integração numérica.
 
-## Dados de Escala: NRS e Likert
+## Dados de escala: NRS e Likert
 
 Instrumentos como NRS e Likert produzem dados ordinais que, após
 transformação, podem ser modelados no intervalo $(0,1)$ [@ferrari2004beta].
 
-## Software Estatístico
+## Software estatístico
 
 O Quadro \@ref(tab:quadro-software) compara ferramentas de software para
-regressão beta. A **legenda** do quadro traz o título; a **nota de rodapé**
-(^[ ] no caption) esclarece siglas ou fontes; a **descrição** no parágrafo
-seguinte interpreta o conteúdo para o leitor.
+regressão beta. Quadros reúnem informações qualitativas e textuais e são
+fechados por linhas horizontais e verticais; tabelas apresentam dados
+numéricos e não têm linhas laterais. Com `table.envir = "quadro"`, o
+`kable()` produz um quadro, numerado e listado à parte das tabelas.
 
 ```{r quadro-software, echo=FALSE}
 tab_soft <- data.frame(
@@ -35,17 +35,21 @@ tab_soft <- data.frame(
   Estimacao = c("Máxima Verossimilhança", "AGHQ e EM")
 )
 knitr::kable(tab_soft,
-  caption = "Comparativo de ferramentas de software para regressão beta.",
-  col.names = c("Ferramenta", "Foco Principal", "Estimação"),
-  booktabs = TRUE
+  caption = "Comparativo de ferramentas de software para regressão beta",
+  col.names = c("Ferramenta", "Foco principal", "Estimação"),
+  format = "latex",
+  align = c("|l", "l", "l|"),
+  table.envir = "quadro"
 )
 ```
 
-*Nota:* AGHQ: quadratura de Gauss-Hermite adaptativa; EM: algoritmo esperança-maximização. Fonte: documentação dos pacotes e o autor.
+\fonte{O autor (2026).}
+\legenda{AGHQ: quadratura de Gauss-Hermite adaptativa; EM: algoritmo
+esperança-maximização.}
 
 O Quadro \@ref(tab:quadro-software) resume as diferenças entre o pacote
 `betareg` [@cribari2010beta], que implementa o modelo clássico da Equação
 \@ref(eq:link-reg), e o pacote `betaregscale`, que estende o framework para
 dados de escala e efeitos aleatórios. A escolha da ferramenta depende do tipo
-de dado (proporções contínuas vs.~escalas discretas) e da necessidade de
+de dado (proporções contínuas vs.\ escalas discretas) e da necessidade de
 estrutura hierárquica (efeitos aleatórios).

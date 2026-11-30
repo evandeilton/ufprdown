@@ -36,9 +36,8 @@
 #'   \item{local}{Cidade e estado (ex: Curitiba PR)}
 #'   \item{date_year}{Ano da defesa}
 #'   \item{doc_type}{Tipo de documento: Tese, Dissertação, Trabalho de Conclusão de Curso ou Qualificação}
-#'   \item{level}{Nível: doutorado ou mestrado}
 #'   \item{descr}{Descrição para folha de rosto}
-#'   \item{doc_mode}{Versão: defesa ou final}
+#'   \item{final_mode}{Versão: \code{false} para a defesa, \code{true} para a final}
 #'   \item{coverimage}{Caminho para imagem de fundo da capa}
 #'   \item{title}{Título da tese}
 #'   \item{palavras-chave}{Palavras-chave em português}

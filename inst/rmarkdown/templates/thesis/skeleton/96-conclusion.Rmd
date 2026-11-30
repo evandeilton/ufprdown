@@ -1,6 +1,6 @@
 # Conclusão {#conclusao}
 
-## Considerações Finais
+## Considerações finais
 
 Esta tese apresentou contribuições para a modelagem de dados de escala
 por meio de modelos de regressão beta com efeitos aleatórios.
@@ -11,6 +11,6 @@ por meio de modelos de regressão beta com efeitos aleatórios.
 
 **TODO:** Descrever limitações.
 
-## Trabalhos Futuros
+## Trabalhos futuros
 
 **TODO:** Sugerir direções de pesquisa.

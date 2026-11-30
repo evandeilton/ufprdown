@@ -48,20 +48,14 @@
 \usepackage{listings}
 \usepackage{xcolor}
 
-\definecolor{codegreen}{rgb}{0,0.6,0}
-\definecolor{codegray}{rgb}{0.5,0.5,0.5}
-\definecolor{codepurple}{rgb}{0.58,0,0.82}
-\definecolor{backcolour}{rgb}{0.97,0.97,0.95}
-
+% Código em preto, sem fundo colorido (Man. 3.1 e)
 \lstdefinestyle{thesis-code}{
-    backgroundcolor=\color{backcolour},
-    commentstyle=\color{codegreen},
-    keywordstyle=\color{magenta},
-    numberstyle=\tiny\color{codegray},
-    stringstyle=\color{codepurple},
     basicstyle=\ttfamily\footnotesize,
+    commentstyle=\itshape,
+    keywordstyle=\bfseries,
+    numberstyle=\tiny,
     breaklines=true,
-    captionpos=b,
+    captionpos=t,
     keepspaces=true,
     numbers=left,
     numbersep=5pt,
@@ -85,12 +79,11 @@
 
 % ── Algoritmos ───────────────────────────────────────────────────────────────
 \usepackage{algorithm,algorithmic}
-\floatname{algorithm}{Algoritmo}
 \renewcommand{\algorithmiccomment}[1]{~~~// #1}
 
 % ── Bibliografia ─────────────────────────────────────────────────────────────
 % As citações são processadas pelo pandoc citeproc (pandoc >= 3.x).
-% O estilo de citação é definido pelo arquivo CSL no YAML (csl: csl/apa.csl).
+% O estilo de citação é definido pelo arquivo CSL no YAML (csl: csl/abnt-ufpr.csl).
 
 % ── Pacotes diversos ─────────────────────────────────────────────────────────
 \usepackage{alltt}                      % verbatim melhorado
@@ -99,12 +92,9 @@
 \usepackage{rotating}                   % rotação de tabelas/figuras
 
 % ── Quadros (UFPR) ──────────────────────────────────────────────────────────
-% \newfloat e \newcommand{\listofquadros} são definidos aqui como ponto de
-% partida; o nome (floatname) e o título de \listofquadros são sobrescritos
-% pelo template.tex via \AtBeginDocument, respeitando element_names_up.
+% O ambiente quadro, as legendas, as listas e os comandos \fonte, \nota e
+% \legenda são definidos em setup/abnt-ufpr.tex.
 \usepackage{float}
-\newfloat{quadro}{htbp}{loq}[chapter]
-\newcommand{\listofquadros}{\listof{quadro}{Lista de Quadros}}
 
 % ── Comandos personalizados ──────────────────────────────────────────────────
 \newcommand{\bbeta}{\bm{\beta}}
@@ -119,13 +109,12 @@
 
 % ── Anexo ───────────────────────────────────────────────────────────────────
 % Definição de \anexo (similar ao \appendix da ppginf.cls).
-% NOTA: \@taganexo é definido em template.tex respeitando o YAML element_names_up;
-%       portanto NÃO é redefinido aqui para evitar conflito de "already defined".
+% NOTA: \@taganexo é definido em template.tex; não é redefinido aqui.
 \makeatletter
 \newcommand{\anexo@chapter}[1]{%
   \refstepcounter{chapter}%
-  \orig@chapter*{\@taganexo\ \@Alph\c@chapter\enskip -- \enskip\MakeUppercase{#1}}%
-  \addcontentsline{toc}{chapter}{\@taganexo\ \@Alph\c@chapter\enskip -- \enskip\uppercase{#1}}}%
+  \orig@chapter*{\@taganexo\ \@Alph\c@chapter\ --\ #1}%
+  \addcontentsline{toc}{chapter}{\@taganexo\ \@Alph\c@chapter\ --\ \ufpr@tocupper{#1}}}%
 \newcommand{\anexo}{%
   \setcounter{chapter}{0}%
   \renewcommand{\thechapter}{\@Alph\c@chapter}%

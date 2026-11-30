@@ -6,11 +6,18 @@
 % correlatos produzidos no Programa de Pós-Graduação em Informática
 % da Universidade Federal do Paraná, em Curitiba PR.
 %
+% Versão distribuída com o pacote ufprdown, ajustada ao Manual de
+% Normalização de Documentos Científicos da UFPR (SiBi, 2. ed., 2024);
+% as seções do manual são citadas nos comentários como "Man.".
+%
 % Esta classe segue o modelo da classe "book" e aceita todas as suas opções.
 % Ela também define as seguintes opções específicas:
-% 
-%    defesa: versão prévia (só frente, espaçamento 1.5,)
-%    final:  versão final (frente/verso, espaçamento 1, páginas complementares)
+%
+%    defesa: versão prévia (sem capa, ficha, aprovação, dedicatória e
+%            agradecimentos)
+%    final:  versão final (com todas as páginas iniciais)
+%
+% Nas duas versões o texto usa espaçamento 1,5 (Man. 3.2).
 
 % Os seguintes ambientes e comandos também são definidos:
 %
@@ -18,6 +25,10 @@
 % \instit{short}{long}	: instituição (abreviado e por extenso)
 % \advisor{Nome}	: define o orientador
 % \coadvisor{Nome}	: define o coorientador, se houver
+% \advisorlabel{Rótulo}	: rótulo do orientador (Orientador/Orientadora)
+% \coadvisorlabel{Rótulo}: rótulo do coorientador
+% \titleen{Título}	: título em inglês, impresso na página do abstract
+% \datadoi{DOI}		: DOI dos dados de pesquisa, impresso após as palavras-chave
 % \field{Área}		: define a área de concentração da pesquisa
 % \local{Cidade}	: define o local da defesa
 % \keywords{}{}...	: define três palavras-chave e três keywords
@@ -38,7 +49,7 @@
 
 % definição da classe e versão
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{ppginf}[2022/09/14 Manuscript LaTeX class for PPGInf/UFPR]
+\ProvidesClass{ppginf}[2026/11/29 Manuscript LaTeX class for PPGInf/UFPR (ufprdown, UFPR manual 2024)]
 
 %------------------------------------------------------------------------------
 
@@ -50,10 +61,10 @@
 \newif\ifmetadata	% incluir metadados no PDF? default false
 \metadatafalse
 
-% defesa: só frente, espaçamento 1,5 e menos páginas iniciais
+% defesa: menos páginas iniciais
 \DeclareOption{defesa}{\finalmodefalse}
 
-% aprovada: frente/verso, espaçamento 1 e mais páginas iniciais
+% final: todas as páginas iniciais
 \DeclareOption{final}{\finalmodetrue}
 
 % metadados: inclui metadados no PDF
@@ -88,6 +99,22 @@
 \usepackage{babel}
 \usepackage{iflang}
 
+% caixa alta que preserva matemática, \ref, \label e \cite em títulos
+\RequirePackage{textcase}
+\RequirePackage{etoolbox}
+% preserva também o primeiro argumento de citações e links do pandoc
+\ifdefined\AddToNoCaseChangeList
+  \AddToNoCaseChangeList{\eqref}
+  \AddToNoCaseChangeList{\pageref}
+  \AddToNoCaseChangeList{\autoref}
+  \AddToNoCaseChangeList{\citeproc}
+  \AddToNoCaseChangeList{\hyperlink}
+  \AddToNoCaseChangeList{\hypertarget}
+  \AddToNoCaseChangeList{\href}
+  \AddToNoCaseChangeList{\url}
+  \AddToNoCaseChangeList{\includegraphics}
+\fi
+
 % nomes dos capítulos/seções/campos/etc em português e inglês
 \IfLanguageName{brazilian}
 {
@@ -120,6 +147,9 @@
 \RequirePackage{geometry}
 \geometry{a4paper}
 \geometry{right=2cm,left=2cm,top=3cm,bottom=2cm}
+% cabeçalho informado ao geometry para que as margens superior e inferior
+% meçam 3 cm e 2 cm; número da página a 2 cm da borda superior
+\geometry{headheight=15pt,headsep=16.87pt}
 \geometry{bindingoffset=1cm}
 
 %------------------------------------------------------------------------------
@@ -128,70 +158,92 @@
 
 \RequirePackage[explicit]{titlesec}
 
-\newcommand{\numberspacing}{1.5ex}	% espaço entre número e título
+% espaço de um caractere entre o indicativo e o título (Man. 3.4.2 b)
+\newcommand{\numberspacing}{\fontdimen2\font}
 
-% capítulo
+% títulos sem divisão silábica; linhas seguintes sob a primeira letra do
+% título (Man. 3.4.1 h), garantido pelo formato "hang"
+\newcommand{\ufpr@titlepar}{\raggedright\hyphenpenalty=10000 \exhyphenpenalty=10000 }
+
+% seção primária: maiúsculas em negrito (Man. 3.4.1 e)
 \titleformat{\chapter}[hang]
-  {\normalfont\bfseries}
+  {\normalfont\normalsize\bfseries\ufpr@titlepar}
   {\thechapter}
   {\numberspacing}
-  {\MakeUppercase{#1}}
+  {\MakeTextUppercase{#1}}
 
-% seção
+% seção secundária: maiúsculas sem negrito (Man. 3.4.1 f)
 \titleformat{name=\section}[hang]
-  {\normalfont}
+  {\normalfont\normalsize\ufpr@titlepar}
   {\thesection}
   {\numberspacing}
-  {\MakeUppercase{#1}}
+  {\MakeTextUppercase{#1}}
 
-% subseção
+% seções terciária, quaternária e quinária: só a inicial maiúscula, sem
+% destaque (Man. 3.4.1 g; Figura 4)
 \titleformat{name=\subsection}[hang]
-  {\normalfont}
+  {\normalfont\normalsize\ufpr@titlepar}
   {\thesubsection}
   {\numberspacing}
   {#1}
 
-% subsubseção
 \titleformat{name=\subsubsection}[hang]
-  {\normalfont\normalsize\itshape}
+  {\normalfont\normalsize\ufpr@titlepar}
   {\thesubsubsection}
   {\numberspacing}
   {#1}
 
-% capítulo não numerado
-\titleformat{name=\chapter,numberless}[hang]
-  {\MakeUppercase\normalfont\bfseries}
+\titleformat{name=\paragraph}[hang]
+  {\normalfont\normalsize\ufpr@titlepar}
+  {\theparagraph}
+  {\numberspacing}
+  {#1}
+
+% título sem indicativo numérico: centralizado, maiúsculas em negrito
+% (Man. 3.4.5)
+\titleformat{name=\chapter,numberless}[block]
+  {\normalfont\normalsize\bfseries\centering\hyphenpenalty=10000 \exhyphenpenalty=10000 }
   {}
-  {0ex}
-  {\centering #1}
+  {0pt}
+  {\MakeTextUppercase{#1}}
 
-% seção não numerada
+% seções não numeradas dentro dos capítulos
 \titleformat{name=\section,numberless}[hang]
-  {\normalfont}
-  {\thesection}
-  {\numberspacing}
-  {\MakeUppercase{#1}}
+  {\normalfont\normalsize\ufpr@titlepar}
+  {}
+  {0pt}
+  {\MakeTextUppercase{#1}}
 
-% subseção não numerada
 \titleformat{name=\subsection,numberless}[hang]
-  {\normalfont}
-  {\thesubsection}
-  {\numberspacing}
+  {\normalfont\normalsize\ufpr@titlepar}
+  {}
+  {0pt}
   {#1}
 
-% subsubseção não numerada
 \titleformat{name=\subsubsection,numberless}[hang]
-  {\normalfont\normalsize\itshape}
-  {\thesubsubsection}
-  {\numberspacing}
+  {\normalfont\normalsize\ufpr@titlepar}
+  {}
+  {0pt}
   {#1}
 
-% ajusta alguns espaçamentos
-\titlespacing*{name=\chapter}			{0pt}{0pt}{30pt}
-\titlespacing*{name=\chapter,numberless}	{0pt}{0pt}{30pt}
+\titleformat{name=\paragraph,numberless}[hang]
+  {\normalfont\normalsize\ufpr@titlepar}
+  {}
+  {0pt}
+  {#1}
 
-% permite subsubsections
-\setcounter{secnumdepth}{3}
+% uma linha em branco (espaço 1,5) antes e depois dos títulos
+% (Man. 3.2 e; 3.4.2 f)
+\titlespacing*{name=\chapter}			{0pt}{0pt}{\baselineskip}
+\titlespacing*{name=\chapter,numberless}	{0pt}{0pt}{\baselineskip}
+\titlespacing*{\section}			{0pt}{\baselineskip}{\baselineskip}
+\titlespacing*{\subsection}			{0pt}{\baselineskip}{\baselineskip}
+\titlespacing*{\subsubsection}			{0pt}{\baselineskip}{\baselineskip}
+\titlespacing*{\paragraph}			{0pt}{\baselineskip}{\baselineskip}
+
+% numera até a seção quinária (Man. 3.4.2 e) e lista todas no sumário
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{4}
 
 %------------------------------------------------------------------------------
 
@@ -199,38 +251,41 @@
 
 \RequirePackage{titletoc}
 
-\newcommand{\leftindent}{15mm}		% endentação das entradas
+% coluna dos indicativos; os títulos alinham-se pela margem do
+% indicativo mais extenso (Man. 4.17 h, i)
+\newcommand{\leftindent}{18mm}
 \newcommand{\dotspacing}{0.75pc}	% espaçamento dos pontinhos
 
-% espaço vertical entre linhas
-\iffinalmode
-  \newcommand{\linespacing}{0.75ex}
-\else
-  \newcommand{\linespacing}{0.0ex}
-\fi
+% espaço vertical extra entre entradas (zero: espaçamento 1,5 do texto,
+% Man. 4.17 g)
+\newcommand{\linespacing}{0.0ex}
 
-% capítulo
+% entradas sem divisão silábica
+\newcommand{\ufpr@tocpar}{\hyphenpenalty=10000 \exhyphenpenalty=10000 \emergencystretch=3em }
+
+% capítulo; títulos sem indicativo numérico também em maiúsculas, como
+% no texto (Man. 4.17 g)
 \titlecontents{chapter}
   [\leftindent]
-  {\normalfont\normalsize\bfseries}
-  {\contentslabel{\leftindent}\uppercase}
-  {}
+  {\normalfont\normalsize\bfseries\ufpr@tocpar}
+  {\contentslabel{\leftindent}\MakeTextUppercase}
+  {\MakeTextUppercase}
   {\titlerule*[\dotspacing]{.}\contentspage}
   [\vspace{\linespacing}]
 
 % seção
 \titlecontents{section}
   [\leftindent]
-  {\normalfont\normalsize}
-  {\contentslabel{\leftindent}\uppercase}
-  {}
+  {\normalfont\normalsize\ufpr@tocpar}
+  {\contentslabel{\leftindent}\MakeTextUppercase}
+  {\MakeTextUppercase}
   {\titlerule*[\dotspacing]{.}\contentspage}
   [\vspace{\linespacing}]
 
 % subseção
 \titlecontents{subsection}
   [\leftindent]
-  {\normalfont\normalsize}
+  {\normalfont\normalsize\ufpr@tocpar}
   {\contentslabel{\leftindent}}
   {}
   {\titlerule*[\dotspacing]{.}\contentspage}
@@ -239,7 +294,16 @@
 % subsubseção
 \titlecontents{subsubsection}
   [\leftindent]
-  {\normalfont\normalsize\itshape}
+  {\normalfont\normalsize\ufpr@tocpar}
+  {\contentslabel{\leftindent}}
+  {}
+  {\titlerule*[\dotspacing]{.}\contentspage}
+  [\vspace{\linespacing}]
+
+% seção quinária
+\titlecontents{paragraph}
+  [\leftindent]
+  {\normalfont\normalsize\ufpr@tocpar}
   {\contentslabel{\leftindent}}
   {}
   {\titlerule*[\dotspacing]{.}\contentspage}
@@ -254,34 +318,38 @@
 
 %------------------------------------------------------------------------------
 
-% ajustar formato das entradas nas listas de figuras e tabelas
+% entradas das listas de ilustrações e de tabelas: tipo, número, traço,
+% título em maiúsculas, pontilhado e página (Man. 4.13 e; 4.14); as linhas
+% seguintes alinham-se sob o início do título
+\newcommand{\ufprlistentry}[2]{% #1: tipo de entrada; #2: nome impresso
+  \titlecontents{#1}
+    [0pt]
+    {\normalfont\normalsize\ufpr@tocpar}
+    {\contentspush{#2\ \thecontentslabel\ --\ }\MakeTextUppercase}
+    {\contentspush{#2\ --\ }\MakeTextUppercase}
+    {\titlerule*[\dotspacing]{.}\contentspage}
+    [\vspace{\linespacing}]}
+\ufprlistentry{figure}{\figurename}
+\ufprlistentry{table}{\tablename}
 
-\titlecontents{figure}
-  [\leftindent]
-  {\normalfont\normalsize}
-  {\contentslabel{\leftindent}}
-  {}
-  {\titlerule*[\dotspacing]{.}\contentspage}
-  [\vspace{\linespacing}]
-
-\titlecontents{table}
-  [\leftindent]
-  {\normalfont\normalsize}
-  {\contentslabel{\leftindent}}
-  {}
-  {\titlerule*[\dotspacing]{.}\contentspage}
-  [\vspace{\linespacing}]
+% sem o espaço que a classe book insere entre capítulos nas listas
+\patchcmd{\@chapter}{\addtocontents{lof}{\protect\addvspace{10\p@}}}{}{}{}
+\patchcmd{\@chapter}{\addtocontents{lot}{\protect\addvspace{10\p@}}}{}{}{}
 
 %------------------------------------------------------------------------------
 
 % ajustes dos apêndices (título e sumário)
 
+% maiúsculas na entrada do sumário; no marcador do PDF, que não aceita o
+% comando, o título fica como foi escrito
+\newcommand{\ufpr@tocupper}[1]{\texorpdfstring{\MakeTextUppercase{#1}}{#1}}
+
 % https://stackoverflow.com/questions/717316/how-to-make-appendix-appear-in-toc-in-latex, adaptado
 
 \newcommand\appendix@chapter[1]{%
   \refstepcounter{chapter}%
-  \orig@chapter*{\@tagappendix\ \@Alph\c@chapter\enskip -- \enskip\MakeUppercase{#1}}%
-  \addcontentsline{toc}{chapter}{\@tagappendix\ \@Alph\c@chapter\enskip -- \enskip\uppercase{#1}}}%
+  \orig@chapter*{\@tagappendix\ \@Alph\c@chapter\ --\ #1}%
+  \addcontentsline{toc}{chapter}{\@tagappendix\ \@Alph\c@chapter\ --\ \ufpr@tocupper{#1}}}%
 \let\orig@chapter\chapter
 \g@addto@macro\appendix{\let\chapter\appendix@chapter}
 
@@ -297,18 +365,33 @@
   % em inglês, espaço entre parágrafos deve aumentar um pouco
 }
 
-% indentar listas de itens alinhadas aos parágrafos
-\RequirePackage{enumitem}
-\setlist[1]{leftmargin=\parindent}
-\setlist[2]{leftmargin=0.5\parindent}
+% espaçamento entre linhas: 1,5 nas duas versões (Man. 3.2 b); com o
+% setspace a distância entre linhas de base é 1,5 x 12 pt = 18 pt
+\RequirePackage{setspace}
+\onehalfspacing
 
-% corrigir recuos no ambiente quote
+% alíneas (Man. 3.4.3): rótulo a), b) no recuo de parágrafo, linhas
+% seguintes sob a primeira letra do texto, entrelinhamento normal
+\RequirePackage{enumitem}
+\setlist{topsep=0pt,partopsep=0pt,itemsep=0pt,parsep=0pt,
+         labelsep=0.5em,leftmargin=*,align=left}
+\setlist[1]{labelindent=\parindent}
+\setlist[2]{labelindent=0pt}
+\setlist[3]{labelindent=0pt}
+\setlist[enumerate]{label=\alph*)}
+% subalíneas (Man. 3.4.4): traço, sob a primeira letra do texto da alínea
+\setlist[itemize]{label=--}
+
+% citação direta longa: recuo de 4 cm, tamanho 10, espaço simples
+% (Man. 3.1 d; 3.2 c, i)
 \renewenvironment{quote}{%
   \list{}{%
     \leftmargin=40mm%
     \rightmargin=0mm%
-    \small%
+    \topsep=\baselineskip%
+    \parsep=0pt%
   }%
+  \footnotesize\setstretch{1}%
   \item\relax}%
 {\endlist}
 
@@ -317,26 +400,29 @@
   \list{}{%
     \leftmargin=40mm%
     \rightmargin=0mm%
+    \topsep=\baselineskip%
     \listparindent 0.5\parindent%
     \itemindent    \listparindent
     \parsep        \z@ \@plus\p@}%
-    \small%
+  \footnotesize\setstretch{1}%
   \item\relax}
 {\endlist}
 
-% ajustes nas legendas de tabelas e figuras
-\RequirePackage{caption} 
-\captionsetup{skip=10pt}		% mais espaço entre legenda e tabela
-\captionsetup{font=footnotesize}	% fonte menor para as legendas
-\captionsetup{font+=singlespacing}	% legendas em espaço simples
+% legendas: tamanho 10, espaço simples (Man. 3.1 d; 3.2 c); o formato
+% completo é definido em setup/abnt-ufpr.tex
+\RequirePackage{caption}
+\captionsetup{skip=6pt}
+\captionsetup{font={footnotesize,singlespacing}}
 
-% espaçamento entre linhas
-\RequirePackage{setspace}
-\iffinalmode
-  \singlespacing   % final: espaçamento 1
-\else
-  \onehalfspacing  % default: espaçamento 1.5
-\fi
+% nota de rodapé: tamanho 10, espaço simples, linhas seguintes sob a
+% primeira letra do texto (Man. 8.8)
+\renewcommand{\@makefntext}[1]{%
+  \setbox\@tempboxa\hbox{\@makefnmark\,}%
+  \parindent\z@
+  \leftskip\wd\@tempboxa
+  \noindent\llap{\box\@tempboxa}#1}
+% numeração única e consecutiva em todo o trabalho (Man. 8.8)
+\counterwithout{footnote}{chapter}
 
 % relaxar o espaçamento entre caracteres; segundo o manual
 % http://texdoc.net/texmf-dist/doc/latex/l2tabu-english/l2tabuen.pdf,
@@ -370,7 +456,6 @@
 
 % formatação de cabeçalho e rodapé
 \RequirePackage{fancyhdr}
-\setlength{\headheight}{15pt}
 
 % sem linhas separadoras para cabeçalho e rodapé
 \renewcommand{\headrulewidth}{0pt}
@@ -458,6 +543,8 @@
 \def\@pcs{}			% palavras-chave
 \def\@kws{}			% keywords
 \def\@coverimg{}		% imagem de fundo da capa
+\def\@titleen{}			% título em inglês
+\def\@datadoi{}			% DOI dos dados de pesquisa
 
 % instituição
 \newcommand{\instit}[2]{
@@ -471,6 +558,18 @@
 % orientadores
 \newcommand{\advisor}[1]{\def\@advisor{#1}}
 \newcommand{\coadvisor}[1]{\def\@coadvisor{#1}}
+
+% rótulos do orientador e do coorientador (Orientador/Orientadora)
+\newcommand{\advisorlabel}[1]{\def\@tagadvisor{#1}}
+\newcommand{\coadvisorlabel}[1]{\def\@tagcoadvisor{#1}}
+
+% título em inglês, impresso na página do abstract (Res. 05/26-CEPE, art. 39)
+\newcommand{\titleen}[1]{\def\@titleen{#1}}
+
+% DOI dos dados depositados na Base de Dados Científicos da UFPR
+% (Res. 05/26-CEPE, art. 46); impresso após as palavras-chave e as keywords
+\newcommand{\datadoi}[1]{\def\@datadoi{#1}}
+\newcommand{\printdatadoi}{\url{https://doi.org/\@datadoi}}
 
 % área/tema do texto
 \newcommand{\field}[1]{\def\@field{#1}}
@@ -489,13 +588,14 @@
 
 % AMBIENTES DA PARTE INICIAL DO DOCUMENTO
 
-% ficha catalográfica
+% ficha catalográfica: fica no verso da folha de rosto e não entra na
+% contagem de páginas (Man. 3.3 c; 4.5.2)
 \newenvironment{ficha}
 {
   \if@twoside
     % nada
   \else
-    \addtocounter{page}{-1} % não conta no número de páginas (BIB@UFPR)
+    \addtocounter{page}{-1}
   \fi
 }
 {\clearpage}
@@ -505,58 +605,82 @@
 {}
 {\cleardoublepage}
 
-% agradecimentos
+% agradecimentos: texto em espaço 1,5 com recuo de parágrafo (Man. 4.9)
 \newenvironment{agradece}
 {
-  \chapter*{\MakeUppercase\@chapthanks}
+  \chapter*{\@chapthanks}
 }{
   \vfill
   \cleardoublepage
 }
 
-% dedicatória
+% dedicatória: sem título, tamanho 12, espaço 1,5 (Man. 3.4.6; 4.8)
 \newenvironment{dedica}
 {
   \vspace*{\fill}
   \hfill
-  \begin{minipage}[t]{6cm}
+  \begin{minipage}[b]{6cm}
+  \raggedright\hyphenpenalty=10000 \exhyphenpenalty=10000
   \em
 }{
   \end{minipage}
   \cleardoublepage
 }
 
-% resumo
+% resumo: parágrafo único em espaço simples; palavras-chave logo abaixo
+% (Man. 3.2 c; 4.11)
 \newenvironment{resumo}
 {
   \chapter*{RESUMO}
   % texto deve ser formatado em português
   \begin{otherlanguage}{brazilian}
+  \setstretch{1}\noindent\ignorespaces
 }{
   % somente mostrar palavras-chave se estiverem definidas
   \ifx\@pcs\@empty
   \else
-    \vspace{3ex}
+    \par\vspace{\baselineskip}
     \noindent{Palavras-chave:} {\@pcs}
   \fi
+  \ifx\@datadoi\@empty
+  \else
+    \par\vspace{\baselineskip}
+    \noindent{Dados de pesquisa:} \printdatadoi.
+  \fi
+  \par
   \end{otherlanguage}
   \vfill
   \cleardoublepage
 }
 
-% abstract
+% abstract: mesmos critérios do resumo (Man. 4.12); o título em inglês,
+% quando definido, vem logo após o título da seção
 \newenvironment{abstract}
 {
   \chapter*{ABSTRACT}
   % texto deve ser formatado em inglês
   \begin{otherlanguage}{english}
+  \setstretch{1}
+  \ifx\@titleen\@empty
+  \else
+    {\centering\hyphenpenalty=10000 \exhyphenpenalty=10000
+     \MakeTextUppercase{\@titleen}\par}
+    \vspace{\baselineskip}
+  \fi
+  \noindent\ignorespaces
 }{
   % somente mostrar keywords se estiverem definidas
   \ifx\@kws\@empty
   \else
-    \vspace{3ex}
+    \par\vspace{\baselineskip}
     \noindent{Keywords:} {\@kws}
   \fi
+  \ifx\@datadoi\@empty
+  \else
+    \par\vspace{\baselineskip}
+    \noindent{Research data:} \printdatadoi.
+  \fi
+  \par
   \end{otherlanguage}
   \vfill
   \cleardoublepage
@@ -598,24 +722,30 @@
   }
 }
 
-% lista de acrônimos (siglas e abreviações)
+% listas de siglas e de símbolos: tamanho 12, espaço 1,5, alinhadas à
+% margem esquerda (Man. 4.15 e; 4.16 d)
+\newif\ifufpr@inlist	% dentro delas as tabelas mantêm o tamanho 12
+\ufpr@inlistfalse
 \newenvironment{listaacron}
 {
   \chapter*{\@listacronyms}
-  \begin{spacing}{1.25}  % a lista deve ter espaçamento 1,25
+  \ufpr@inlisttrue
+  \setlength{\LTpre}{0pt}% mesma distância do título que nas demais listas
+  \edef\ufpr@savedtable{\the\c@table}% a lista não consome número de tabela
 }{
-  \end{spacing}
+  \setcounter{table}{\ufpr@savedtable}
   \vfill
   \cleardoublepage
 }
 
-% lista de símbolos
 \newenvironment{listasimb}
 {
   \chapter*{\@listsymbols}
-  \begin{spacing}{1.25}  % a lista deve ter espaçamento 1,25
+  \ufpr@inlisttrue
+  \setlength{\LTpre}{0pt}%
+  \edef\ufpr@savedtable{\the\c@table}%
 }{
-  \end{spacing}
+  \setcounter{table}{\ufpr@savedtable}
   \vfill
   \cleardoublepage
 }
@@ -659,22 +789,18 @@
     \fi
 
     % conteúdo da capa
-    \begin{center}
-      \begin{doublespace}
-        \MakeUppercase{\@instlong}
-        \\
-        \vspace{2cm}
-        \MakeUppercase{\@author}
-        \\
-        \vfill
-        \vspace{-1cm}
-        \DeclareRobustCommand\\{\linebreak}
-        \MakeUppercase{\@title}
-        \vfill
-        \MakeUppercase{\@local} \\
-        \MakeUppercase{\@date}
-      \end{doublespace}
-    \end{center}
+    % tamanho 12, maiúsculas, centralizado, espaço 1,5 (Man. 4.3)
+    {\centering\hyphenpenalty=10000 \exhyphenpenalty=10000
+      \MakeTextUppercase{\@instlong}\par
+      \vspace{2cm}
+      \MakeTextUppercase{\@author}\par
+      \vfill
+      \vspace{-1cm}
+      {\DeclareRobustCommand\\{\linebreak}%
+       \MakeTextUppercase{\@title}\par}
+      \vfill
+      \MakeTextUppercase{\@local} \\
+      \MakeTextUppercase{\@date}\par}
     \cleardoublepage
 
     % EXIGÊNCIA DA BIB@UFPR
@@ -685,46 +811,40 @@
 
 %  \clearpage
 
-  % FOLHA DE ROSTO
+  % FOLHA DE ROSTO (Man. 4.5.1)
 
-  % autor
-  \begin{center}
-    \MakeUppercase{\@author}
-  \end{center}
+  % autor na primeira linha
+  {\centering\MakeTextUppercase{\@author}\par}
 
-  \vfill
-
-  % título
-  \begin{doublespace}
-    \begin{center}
-      \DeclareRobustCommand\\{\linebreak }
-      \MakeUppercase{\@title}
-    \end{center}
-  \end{doublespace}
+  % título a partir da 13ª linha, espaço 1,5, sem divisão silábica
+  \vspace*{11\baselineskip}
+  {\centering\hyphenpenalty=10000 \exhyphenpenalty=10000
+   \DeclareRobustCommand\\{\linebreak}%
+   \MakeTextUppercase{\@title}\par}
 
   % na versão de defesa, indicar data de compilação do documento
   \iffinalmode
     % do nothing
   \else
-    \begin{small}
-    \begin{center}
+    {\centering\footnotesize
       \IfLanguageName{brazilian}
       {
         (\emph{vers\~ao pr\'e-defesa, compilada em \today})
       }{
         (\emph{pre-defense version, compiled at \today})
       }
-    \end{center}
-    \end{small}
+    \par}
   \fi
 
-  % 2 linhas espaço 1.5
-  \vspace{2em}
+  % duas linhas em branco após o título
+  \vspace{2\baselineskip}
 
-  % construção do selo descritivo
+  % nota sobre a natureza do trabalho: a partir da metade da folha,
+  % tamanho 10, espaço simples
   \hfill
   \begin{minipage}{8cm}
-  \begin{footnotesize}
+  \footnotesize\setstretch{1}
+  \hyphenpenalty=10000 \exhyphenpenalty=10000 \emergencystretch=3em
 
     % descrição do documento, se estiver definida em main.tex
     \ifx\@descr\@empty
@@ -735,39 +855,32 @@
     % área de concentração, se estiver definida em main.tex
     \ifx\@field\@empty
     \else
-      % 1 linha espaço 1.5
-      \vspace{1em}
-      \@tagfield: \emph{\@field}.
+      \par\vspace{\baselineskip}
+      \@tagfield: \@field.
     \fi
 
-    % orientador, se estiver definido em main.tex
+    % orientador, separado da nota por uma linha em branco
     \ifx\@advisor\@empty
     \else
-      % 1 linha espaço 1.5
-      \vspace{1em}
-      \@tagadvisor: \@advisor.
+      \par\vspace{\baselineskip}
+      \@tagadvisor: \@advisor
     \fi
 
     % coorientador, se estiver definido em main.tex
     \ifx\@coadvisor\@empty
     \else
-      % 1 linha espaço 1.5
-      \vspace{1em}
-      \@tagcoadvisor: \@coadvisor.
+      \par\vspace{\baselineskip}
+      \@tagcoadvisor: \@coadvisor
     \fi
 
-  \end{footnotesize}
   \end{minipage}
 
   \vfill
 
-  % local e data
-  \begin{center}
-    \begin{doublespace}
-      \MakeUppercase{\@local} \\
-      \MakeUppercase{\@date}
-    \end{doublespace}
-  \end{center}
+  % local na penúltima linha e ano na última
+  {\centering
+    \MakeTextUppercase{\@local} \\
+    \MakeTextUppercase{\@date}\par}
 
   % encerra esta página; a ficha catalográfica vem a seguir, no verso
   \clearpage

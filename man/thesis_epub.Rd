@@ -2,24 +2,25 @@
 % Please edit documentation in R/thesis.R
 \name{thesis_epub}
 \alias{thesis_epub}
-\title{Gera a tese em formato epub (ebook)}
+\title{Render the thesis as an ebook (epub)}
 \usage{
 thesis_epub(...)
 }
 \arguments{
-\item{...}{Argumentos adicionais passados para
+\item{...}{Further arguments passed to
 \code{\link[bookdown]{epub_book}}.}
 }
 \value{
-Um ebook em formato epub
+An ebook in epub format.
 }
 \description{
-Função usada no campo \code{output} do cabeçalho YAML do arquivo Rmd
-principal para gerar uma versão ebook (epub) da tese.
+Output format for the \code{output} field of the YAML header of the main
+Rmd file. It builds an ebook (epub) version of the thesis. Citations
+follow the same ABNT style as \code{\link{thesis_pdf}}.
 }
 \examples{
 \dontrun{
-# No cabeçalho YAML:
+# In the YAML header:
 # output:
 #   ufprdown::thesis_epub: default
 }

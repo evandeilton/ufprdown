@@ -1,7 +1,8 @@
 % =============================================================================
 % template.tex — Template LaTeX para bookdown/ufprdown
-% Usa a classe ppginf.cls (oficial PPGInf/UFPR). O arquivo .cls NÃO deve ser
-% modificado, pois contém os padrões de formatação da UFPR.
+% Usa a classe ppginf.cls e setup/abnt-ufpr.tex, que contêm os padrões de
+% formatação do Manual de Normalização da UFPR (2. ed., 2024) e NÃO devem
+% ser modificados. Ajustes do autor vão em setup/packages.tex.
 % =============================================================================
 
 % ─── CONFIGURAÇÃO DA CLASSE ───────────────────────────────────────────
@@ -28,6 +29,18 @@ $else$
 \usepackage{mathptmx}
 $endif$
 
+% ─── NORMAS UFPR: ilustrações, quadros, tabelas e listas ───────────────────
+\newif\ifufprnumberbychapter
+$if(numbering_by_chapter)$
+\ufprnumberbychaptertrue
+$endif$
+\input{setup/abnt-ufpr}
+
+$if(line_stretch)$
+% Entrelinha do texto definida no YAML (padrão: \onehalfspacing da classe)
+\setstretch{$line_stretch$}
+$endif$
+
 $if(highlighting-macros)$
 $highlighting-macros$
 $endif$
@@ -37,6 +50,10 @@ $endif$
 
 % Compatibilidade com pandoc >= 3.2.1 (Undefined control sequence \pandocbounded)
 \providecommand{\pandocbounded}[1]{#1}
+
+% Compatibilidade com pandoc >= 3.x: tabelas sem legenda usam \LTcaptype{none},
+% o que exige um contador chamado 'none'.
+\ifcsname c@none\endcsname\else\newcounter{none}\fi
 
 % Compatibilidade com pandoc citeproc (pandoc >= 3.x)
 \NewDocumentCommand\citeproctext{}{}
@@ -53,15 +70,26 @@ $endif$
 \setlength{\cslhangindent}{1.5em}
 \newlength{\csllabelwidth}
 \setlength{\csllabelwidth}{3em}
+\providecommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\providecommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\providecommand{\CSLRightInline}[1]{\parbox[t]{\dimexpr\linewidth-\csllabelwidth\relax}{\strut#1\strut}}
+\providecommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
 % CSLReferences: pandoc 3.x emite \bibitem[\citeproctext]{...} dentro deste ambiente.
-% \bibitem usa \item internamente e EXIGE thebibliography. Usamos thebibliography
-% como base para garantir compatibilidade. O título (REFER\^ENCIAS / REFERENCES)
-% é gerado automaticamente pelo thebibliography via \bibname, e o tocbibind
-% adiciona-o ao sumário. Não repita o título no Rmd.
+% \bibitem usa \item internamente e EXIGE thebibliography. O título
+% (REFER\^ENCIAS / REFERENCES) é gerado pelo thebibliography via \bibname, e o
+% tocbibind adiciona-o ao sumário. Não repita o título no Rmd.
+% Referências em espaço simples, alinhadas à margem esquerda, sem divisão
+% silábica e separadas por uma linha em branco (Man. 3.2 c, d).
 \ifdefined\CSLReferences
 \else
 \newenvironment{CSLReferences}[2]{%
-  \begin{thebibliography}{MMMMM}%
+  \setlength{\labelsep}{0pt}%
+  \begin{thebibliography}{}%
+  \setstretch{1}\raggedright
+  \hyphenpenalty=10000 \exhyphenpenalty=10000
+  \setlength{\leftmargin}{0pt}\setlength{\itemindent}{0pt}%
+  \setlength{\parsep}{0pt}\setlength{\parskip}{0pt}%
+  \setlength{\itemsep}{\baselineskip}%
 }{%
   \end{thebibliography}%
 }
@@ -81,44 +109,39 @@ $endfor$
   \def\@taganexo{ANEXO}
 \makeatother
 
-\AtBeginDocument{
+% Nomes fixados também nas trocas de idioma do babel (resumo e abstract)
+\newcommand{\ufprnames}{%
 % Títulos estruturais: SEMPRE em maiúsculo (norma ABNT/UFPR)
-  \renewcommand{\listfigurename}{LISTA DE FIGURAS}
-  \renewcommand{\listtablename}{LISTA DE TABELAS}
-  \renewcommand{\proofname}{DEMONSTRA\c{C}\~AO}
-  \renewcommand{\appendixname}{AP\^ENDICE}
-  \renewcommand{\contentsname}{SUM\'ARIO}
-  \renewcommand{\bibname}{REFER\^ENCIAS}
-  \renewcommand{\listofquadros}{\listof{quadro}{LISTA DE QUADROS}}
-% Prefixos de legenda: controlados por element_names_up
+  \renewcommand{\listfigurename}{LISTA DE FIGURAS}%
+  \renewcommand{\listtablename}{LISTA DE TABELAS}%
+  \renewcommand{\listquadroname}{LISTA DE QUADROS}%
+  \renewcommand{\proofname}{DEMONSTRA\c{C}\~AO}%
+  \renewcommand{\appendixname}{AP\^ENDICE}%
+  \renewcommand{\contentsname}{SUM\'ARIO}%
+  \renewcommand{\bibname}{REFER\^ENCIAS}%
+  \providecommand{\listalgorithmname}{}%
+  \renewcommand{\listalgorithmname}{LISTA DE ALGORITMOS}%
+% Prefixos de legenda e das listas: controlados por element_names_up
 $if(element_names_up)$
-  \renewcommand{\figurename}{FIGURA}
-  \renewcommand{\tablename}{TABELA}
-  \floatname{quadro}{QUADRO}
+  \renewcommand{\figurename}{FIGURA}%
+  \renewcommand{\tablename}{TABELA}%
+  \floatname{quadro}{QUADRO}%
+  \ifcsname c@algorithm\endcsname\floatname{algorithm}{ALGORITMO}\fi
 $else$
-  \renewcommand{\figurename}{Figura}
-  \renewcommand{\tablename}{Tabela}
-  \floatname{quadro}{Quadro}
+  \renewcommand{\figurename}{Figura}%
+  \renewcommand{\tablename}{Tabela}%
+  \floatname{quadro}{Quadro}%
+  \ifcsname c@algorithm\endcsname\floatname{algorithm}{Algoritmo}\fi
 $endif$
 }
+\addto\captionsbrazilian{\ufprnames}
+\addto\captionsenglish{\ufprnames}
+\AtBeginDocument{\ufprnames}
 
-\AtBeginDocument{
-$if(element_names_up)$
-\DeclareCaptionLabelFormat{upper}{\MakeUppercase{#1} #2}
-\captionsetup{labelformat=upper}
-$endif$
-}
-
-
-$if(fig_caption_position)$
-$if(fig_caption_position_bottom)$
-\floatstyle{plain}
-$else$
-\floatstyle{plaintop}
-$endif$
-\restylefloat{figure}
-\restylefloat{table}
-\restylefloat{quadro}
+$if(toc-depth)$
+% Profundidade do sumário: o pandoc converte toc_depth (5 = todas as seções,
+% da primária à quinária) na contagem do LaTeX (0 = primária, 4 = quinária)
+\setcounter{tocdepth}{$toc-depth$}
 $endif$
 
 % ─── INÍCIO DO DOCUMENTO ────────────────────────────────────────────────────
@@ -135,10 +158,23 @@ $if(keywords)$
 \keyword{$keywords$}
 $endif$
 
+$if(title_en)$
+\titleen{$title_en$}
+$endif$
+
 \author{$author$}
 \advisor{$advisor$}
+$if(advisor_label)$
+\advisorlabel{$advisor_label$}
+$endif$
 $if(coadvisor)$
 \coadvisor{$coadvisor$}
+$endif$
+$if(coadvisor_label)$
+\coadvisorlabel{$coadvisor_label$}
+$endif$
+$if(data_doi)$
+\datadoi{$data_doi$}
 $endif$
 
 $if(institution)$
@@ -149,8 +185,6 @@ $endif$
 
 $if(field)$
 \field{$field$}
-$else$
-\field{Ciência da Computação}
 $endif$
 
 \date{$date_year$}
@@ -158,7 +192,7 @@ $endif$
 $if(local)$
 \local{$local$}
 $else$
-\local{Curitiba PR}
+\local{Curitiba}
 $endif$
 
 $if(coverimage)$
@@ -168,7 +202,8 @@ $endif$
 $if(descr)$
 \descr{$descr$}
 $else$
-\descr{$doc_type$ apresentada como requisito parcial à obtenção do grau de $degree$ no $course$, da $institution$.}
+% Redação do modelo do SiBi/UFPR; o ponto final é posto pela classe.
+\descr{$doc_type$ apresentada ao curso de $course$$if(sector)$, $sector$$endif$, $if(institution)$$institution$$else$Universidade Federal do Paraná$endif$, como requisito parcial à obtenção do título de $degree$}
 $endif$
 
 % =============================================================================
@@ -180,14 +215,15 @@ $endif$
 
 \titlepage
 
-% Ficha catalográfica (só na versão final)
+% Ficha catalográfica (só na versão final); fornecida pela biblioteca após
+% a defesa, não entra na contagem de páginas
 $if(final_mode)$
 \begin{ficha}
 \includepdf[noautoscale]{Ficha_Catalografica.pdf}
 \end{ficha}
 $endif$
 
-% Folha de aprovação (só na versão final)
+% Folha de aprovação (só na versão final); fornecida pela secretaria do curso
 $if(final_mode)$
 \begin{aprovacao}
 \includepdf[noautoscale]{aprovacao.pdf}
@@ -227,14 +263,14 @@ $foreignabstract$
 \end{abstract}
 $endif$
 
-% Listas
-\listoffigures
-\clearpage
-\listoftables
-\clearpage
-\listofquadros
-\include{lista_siglas}
-\include{lista_simbolos}
+% Listas (opcionais): as de ilustrações, quadros e tabelas só aparecem se
+% houver entradas; as de siglas e de símbolos, se os arquivos existirem
+\ufprlistifany{lof}{\listoffigures}
+\ufprlistifany{loq}{\listofquadros}
+\ufprlistifany{lot}{\listoftables}
+\ifcsname c@algorithm\endcsname\ufprlistifany{loa}{\listofalgorithms}\fi
+\IfFileExists{lista_siglas.tex}{\input{lista_siglas}}{}
+\IfFileExists{lista_simbolos.tex}{\input{lista_simbolos}}{}
 \tableofcontents
 
 % =============================================================================
