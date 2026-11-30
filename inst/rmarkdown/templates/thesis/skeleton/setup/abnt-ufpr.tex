@@ -55,7 +55,7 @@
 % título da tabela alinhado à margem esquerda da tabela (Man. 11 d)
 \captionsetup[table]{justification=raggedright}
 % algoritmos seguem o mesmo padrão dos demais títulos
-\captionsetup[ruled]{labelfont=md,labelsep=endash,textformat=ufprupper,
+\captionsetup[ruled]{font=footnotesize,labelfont=md,labelsep=endash,textformat=ufprupper,
   justification=raggedright,singlelinecheck=false}
 % sublegendas (a), (b) mantêm a caixa do texto
 \@ifpackageloaded{subcaption}{%
@@ -106,6 +106,13 @@
 \AtBeginEnvironment{tabularx}{\ufpr@floattabfont}
 \AtBeginEnvironment{longtable}{\ufpr@tabfont}
 
+% ── Tabela na largura do texto ──────────────────────────────────────────────
+% Mesmo uso do tabular, com a folga repartida entre as colunas; a tabela
+% continua alinhada à margem esquerda (Man. 11 c).
+% Uso: \begin{tabelalarga}{lrr} ... \end{tabelalarga}
+\newenvironment{tabelalarga}[2][c]{%
+  \begin{tabular*}{\linewidth}[#1]{@{\extracolsep{\fill}}#2}}{\end{tabular*}}
+
 % ── Fonte, nota e legenda ────────────────────────────────────────────────────
 % Linhas abaixo do elemento, nesta ordem (Man. 10 c; 10.1; 11 e): tamanho 10,
 % espaço simples; centralizadas em ilustrações e quadros, à esquerda em
@@ -118,7 +125,8 @@
 \ufpr@marklast{figure}{figure}
 \ufpr@marklast{table}{table}
 \ufpr@marklast{quadro}{quadro}
-\AfterEndEnvironment{longtable}{\gdef\ufpr@lastfloat{table}}
+% uma longtable pode ser tabela ou quadro, conforme \LTcaptype
+\AtEndEnvironment{longtable}{\xdef\ufpr@lastfloat{\LTcaptype}}
 \ufpr@marklast{algorithm}{figure}
 
 \newcommand{\ufpr@setline}[1]{%
@@ -140,10 +148,27 @@
     \begingroup\ufpr@setline{\ufpr@lastfloat}#1: #2\par\endgroup
     \vskip\dimexpr\intextsep+1sp\relax
   \else
-    \ifdim\lastskip=1sp \else \vskip 3pt \fi
-    \begingroup\ufpr@setline{\@captype}#1: #2\par\endgroup
-    \vskip 1sp
+    \expandafter\ifx\csname fst@\@captype\endcsname\ufpr@ruledstyle
+      % elemento com fios (algoritmo): a linha sai abaixo do fio inferior
+      \g@addto@macro\ufpr@ruledlines{%
+        \begingroup\ufpr@setline{\@captype}#1: #2\par\endgroup}%
+    \else
+      \ifdim\lastskip=1sp \else \vskip 3pt \fi
+      \begingroup\ufpr@setline{\@captype}#1: #2\par\endgroup
+      \vskip 1sp
+    \fi
   \fi}
+
+% Linhas pedidas dentro de um elemento com fios, impressas depois do fio
+% inferior, como nos demais elementos (Man. 10 c).
+\newcommand{\ufpr@ruledlines}{}
+\def\ufpr@ruledstyle{\fs@ruled}
+\newcommand{\ufpr@ruledflush}{%
+  \ifx\ufpr@ruledlines\@empty\else
+    \vskip 3pt \ufpr@ruledlines \global\let\ufpr@ruledlines\@empty
+  \fi}
+\g@addto@macro\fs@ruled{%
+  \def\@fs@post{\kern2pt\hrule\relax\ufpr@ruledflush}}
 
 \newcommand{\fonte}[1]{\ufpr@floatline{FONTE}{#1}}
 \newcommand{\nota}[1]{\ufpr@floatline{NOTA}{#1}}

@@ -263,8 +263,8 @@ f) teoremas, definições e proposições: ambientes `::: {.theorem #id}`,
 g) algoritmos: ambiente LaTeX `algorithm` com `\label{alg:id}`, citado com
    `\@ref(alg:id)`;
 h) citações: `@autor2020` ou `[@autor2020]`; em uma citação de várias
-   obras, `[ver @autor2020, p. 3; @outro2018]`, elas saem na ordem em que
-   foram escritas, por isso escreva-as em ordem alfabética ou cronológica;
+   obras, `[ver @autor2020, p. 3; @outro2018]`, elas saem em ordem
+   alfabética e, para o mesmo autor, cronológica;
    a lista de referências é gerada a partir dos arquivos em `bibliography`
    no YAML;
 i) notas de rodapé: `^[Texto da nota.]` no ponto da chamada.

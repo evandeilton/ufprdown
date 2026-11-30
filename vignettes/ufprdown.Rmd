@@ -366,6 +366,7 @@ O bookdown e o template suportam rótulos em português (configurados em `_bookd
 
 - Referência: `A Tabela \@ref(tab:label) ...` ou `O Quadro \@ref(tab:label) ...`; tabelas e quadros usam o mesmo prefixo `tab:`.
 
+- Tabela na largura do texto: troque `tabular` por `tabelalarga`, com a mesma especificação de colunas; a tabela ocupa toda a largura e continua alinhada à margem esquerda.
 - Tabela em mais de uma página: escreva um `longtable` com `\cabecalhotabela{tab:label}{Título}{cabeçalho}`, que repete o título e o cabeçalho com "(continua)", "(continuação)" e "(conclusão)". A opção `repeat_header` do `kableExtra` imprime "(continued)" e não atende ao manual.
 
 ## Equações
@@ -392,7 +393,7 @@ Conteúdo da definição.
 
 - No texto: `@autor2020` (citação narrativa) ou `[@autor2020]` (entre parênteses). A lista de referências é gerada a partir dos arquivos em `bibliography` e do estilo definido em `csl`.
 
-- Em uma citação de várias obras, `[ver @autor2020, p. 3; @outro2018]`, elas saem na ordem em que foram escritas; escreva-as em ordem alfabética ou cronológica.
+- Em uma citação de várias obras, `[ver @autor2020, p. 3; @outro2018]`, elas saem em ordem alfabética e, para o mesmo autor, cronológica; o prefixo acompanha a obra a que pertence.
 
 ---
 

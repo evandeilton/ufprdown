@@ -61,9 +61,8 @@ numericamente no E-step.
 \ENDWHILE
 \RETURN $\hat{\btheta} = \btheta^{(t)}$
 \end{algorithmic}
-\end{algorithm}
-
 \fonte{O autor (2026).}
+\end{algorithm}
 
 O Algoritmo \@ref(alg:em-algo) repete o E-step e o M-step até convergência.
 Referencie algoritmos no texto com `\@ref(alg:rotulo)`.

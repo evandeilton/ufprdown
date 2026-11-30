@@ -640,7 +640,11 @@
   <!-- ===== Call in the text ===== -->
 
   <citation et-al-min="4" et-al-use-first="1" disambiguate-add-year-suffix="true" disambiguate-add-givenname="true" givenname-disambiguation-rule="by-cite" collapse="year">
-    <!-- No sort: works cited together keep the order in which they are typed (manual 8.6.8). -->
+    <!-- Works cited together come in alphabetical, then chronological order (manual 8.6.8). -->
+    <sort>
+      <key macro="author-sort"/>
+      <key macro="year-sort"/>
+    </sort>
     <layout prefix="(" suffix=")" delimiter="; ">
       <group delimiter=", ">
         <text macro="author-short"/>

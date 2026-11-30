@@ -25,7 +25,8 @@ SiBi/UFPR thesis model and Resolution 05/26-CEPE.
 * `thesis_pdf()` accepts `pandoc_args` and stops with an error for LaTeX
   engines other than pdfLaTeX and for the `natbib` and `biblatex` citation
   packages, which the template does not support.
-* Works cited together keep the order in which they are typed.
+* Works cited together are sorted by author and year.
+* The `tabelalarga` environment sets a table to the full text width.
 * `\cabecalhotabela{}` repeats the title and header of a `longtable` with
   "(continua)", "(continuação)" and "(conclusão)".
 * Lists follow the "a)" form with dashes for sub-items; footnotes hang under
