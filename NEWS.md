@@ -1,3 +1,48 @@
+# ufprdown 0.2.0
+
+The template now follows the UFPR normalization manual (2nd ed., 2024), the
+SiBi/UFPR thesis model and Resolution 05/26-CEPE.
+
+* Citations and references use the new `csl/abnt-ufpr.csl` style
+  (NBR 10520:2023 and NBR 6023:2018): "Nelder e Wedderburn (1972)",
+  "(Harris; Drton, 2013)", uppercase surnames in the reference list,
+  "In:", "Disponível em:", "Acesso em:" and "DOI:". A Lua filter loaded by
+  the output formats handles the in-text forms; pandoc >= 2.19.1 is required.
+  `csl/apa.csl` was removed.
+* Line spacing is 1.5 in both the defense and the final versions; abstract,
+  title-page note, captions, footnotes, long quotations and references are
+  single spaced. `line_stretch` sets another factor.
+* New YAML fields: `title_en` (English title on the abstract page), `sector`,
+  `advisor_label`, `coadvisor_label`, `numbering_by_chapter` and `data_doi`.
+* Captions print as "FIGURA 1 – TÍTULO" above the float; tables and their
+  captions are left aligned. New `\fonte{}`, `\nota{}` and `\legenda{}`
+  commands write the lines below a float. `fig_caption_position` is no
+  longer used.
+* Lists of figures, tables and quadros print "FIGURA 1 – TÍTULO" entries and
+  appear only when they have entries.
+* The table of contents lists all five heading levels: the default
+  `toc_depth` of `thesis_pdf()` is now 5.
+* `thesis_pdf()` accepts `pandoc_args` and stops with an error for LaTeX
+  engines other than pdfLaTeX and for the `natbib` and `biblatex` citation
+  packages, which the template does not support.
+* Works cited together are sorted by author and year.
+* The `tabelalarga` environment sets a table to the full text width.
+* `\cabecalhotabela{}` repeats the title and header of a `longtable` with
+  "(continua)", "(continuação)" and "(conclusão)".
+* Lists follow the "a)" form with dashes for sub-items; footnotes hang under
+  the first letter; headings of levels 3 to 5 are plain; code prints in
+  black (`highlight = "monochrome"` is the new default of `thesis_pdf()`).
+* Figures, tables and quadros are numbered in a single sequence by default;
+  `numbering_by_chapter: true` restarts them in each chapter.
+* The YAML field `level` was removed; it had no effect.
+* New optional appendix `98-declaracao-ia.Rmd` with a statement of use of
+  artificial intelligence.
+* The example bibliography has one model entry per document type.
+
+To migrate an existing document, replace `ppginf.cls` and `template.tex`,
+add `setup/abnt-ufpr.tex` and `csl/abnt-ufpr.csl`, set
+`csl: csl/abnt-ufpr.csl`, and remove `fig_caption_position`.
+
 # ufprdown 0.1.4
 
 * **Correção crítica:** removido `\bibliography{}` de `97-references.Rmd` que conflitava com o pandoc citeproc e causava duplicação ou ausência das referências no PDF. Adicionado heading `# Referências {-}` e âncora `<div id="refs">` para posicionamento correto antes dos apêndices.

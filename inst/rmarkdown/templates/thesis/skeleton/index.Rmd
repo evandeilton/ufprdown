@@ -6,40 +6,76 @@
 
 # ─── AUTORIA ────────────────────────────────────────────────────────────────
 author: 'José Evandeilton Lopes'
-advisor: 'Prof. Wagner Hugo Bonat, PhD'
-# coadvisor: 'Nome do Coorientador'
+# Nome precedido do título, como no modelo do SiBi: Prof. Dr. / Profa. Dra.
+advisor: 'Prof. Dr. Wagner Hugo Bonat'
+# Rótulo da linha do orientador: 'Orientador' (padrão) ou 'Orientadora'
+# advisor_label: 'Orientadora'
+# coadvisor: 'Prof. Dr. Nome do Coorientador'
+# coadvisor_label: 'Coorientadora'
 
 # ─── INSTITUIÇÃO ────────────────────────────────────────────────────────────
 institution: 'Universidade Federal do Paraná'
 inst_short: 'UFPR'
-field: 'Métodos Numéricos em Engenharia'
-local: 'Curitiba PR'
+# Área de concentração cadastrada no programa (não é o nome do programa).
+# Sem este campo, a linha não aparece na folha de rosto.
+field: 'Programação Matemática'
+# Só a cidade; sigla do estado entre parênteses apenas para cidades homônimas.
+local: 'Curitiba'
 date_year: '2026'
 lang: 'pt-BR'
 
 # ─── TIPO DE DOCUMENTO ─────────────────────────────────────────────────────
 doc_type: 'Tese'
-level: 'doutorado'
-degree: 'Doutor em Ciências'
-course: 'Programa de Pós-Graduação em Métodos Numéricos em Engenharia, Setor de Ciências Exatas e de Tecnologia'
+# Título conferido pelo programa, como consta no regimento
+degree: 'Doutor em Métodos Numéricos em Engenharia'
+course: 'Pós-Graduação em Métodos Numéricos em Engenharia'
+sector: 'Setor de Tecnologia'
 
 # ─── DESCRIÇÃO PARA FOLHA DE ROSTO ─────────────────────────────────────────
-# Se 'descr' estiver definido, ele substitui a geração automática.
-# Caso contrário, o template gera a descrição usando doc_type, degree, course e institution.
+# A nota da folha de rosto segue o modelo do SiBi/UFPR e é montada com
+# doc_type, course, sector, institution e degree:
+#   "Tese apresentada ao curso de Pós-Graduação em ..., Setor de ...,
+#   Universidade Federal do Paraná, como requisito parcial à obtenção do
+#   título de Doutor em ...."
+# Se 'descr' estiver definido, ele substitui a geração automática (escreva
+# sem o ponto final, que a classe acrescenta).
 # descr: >
-#   Tese apresentada como requisito parcial à obtenção do grau de Doutor em
-#   Ciências no Programa de Pós-Graduação em Métodos Numéricos em Engenharia,
-#   Setor de Ciências Exatas e de Tecnologia, da Universidade Federal do Paraná
+#   Tese apresentada ao curso de Pós-Graduação em Métodos Numéricos em
+#   Engenharia, Setor de Tecnologia, Universidade Federal do Paraná, como
+#   requisito parcial à obtenção do título de Doutor em Métodos Numéricos
+#   em Engenharia
 
 # ─── VERSÃO DO DOCUMENTO ───────────────────────────────────────────────────
-# Mude para "true" na versão final (pós-defesa) para incluir ficha
-# catalográfica, folha de aprovação, dedicatória e agradecimentos. 
+# Mude para "true" na versão final (pós-defesa) para incluir capa, ficha
+# catalográfica, folha de aprovação, dedicatória e agradecimentos.
 # Deixe "false" se for sua primeira submissão de Qualificação/Defesa.
+#
+# A ficha catalográfica e a folha de aprovação são pedidas depois da defesa
+# e das correções: a ficha à biblioteca do SiBi/UFPR que atende o curso, o
+# termo assinado à secretaria do programa (a ata não o substitui). Troque
+# os arquivos Ficha_Catalografica.pdf e aprovacao.pdf (A4, uma página cada)
+# pelos documentos recebidos, sem alterá-los.
+#
+# Contagem de páginas: começa na folha de rosto. A capa e a ficha
+# catalográfica não são contadas; as páginas pré-textuais são contadas e
+# não numeradas; o número aparece a partir da Introdução.
 final_mode: false
+
+# ─── DADOS DE PESQUISA ─────────────────────────────────────────────────────
+# DOI dos dados, códigos e scripts depositados na Base de Dados Científicos
+# da UFPR (Resolução 05/26-CEPE, art. 46), a informar na versão final.
+# Quando preenchido, é impresso depois das palavras-chave, no resumo e no
+# abstract; \printdatadoi repete o endereço em qualquer ponto do texto.
+# Peça também ao bibliotecário a inclusão do DOI na ficha catalográfica.
+# data_doi: '10.5380/bdc/000'
 
 # ─── FONTE E CAPA ────────────────────────────────────────────────────────────
 # Pode escolher Arial ou Times New Roman 
 font-family: 'Times New Roman'
+# Entrelinha do texto: o padrão é 1,5 (18 pt entre linhas de base em corpo
+# 12). O 1,5 do Word no modelo do SiBi mede 20,7 pt; para reproduzi-lo,
+# use line_stretch: 1.43
+# line_stretch: 1.43
 # Caminho da imagem de capa
 coverimage: 'setup/fundo-capa.png'
 
@@ -48,15 +84,26 @@ title: >
   Modelos de Regressão Beta com Efeitos Aleatórios para Dados de Escala:
   Teoria, Métodos e Aplicações
 
+# Título em inglês, obrigatório ao lado do resumo em inglês (Resolução
+# 05/26-CEPE, art. 39); é impresso na página do ABSTRACT, abaixo do título
+# da seção.
+title_en: >
+  Beta Regression Models with Random Effects for Scale Data:
+  Theory, Methods and Applications
+
 # ─── PALAVRAS-CHAVE ─────────────────────────────────────────────────────────
+# Separadas por ponto e vírgula, com inicial minúscula (exceto nomes
+# próprios e científicos) e ponto no fim.
 palavras-chave: >
-  Regressão beta. Efeitos mistos. Dados de escala.
-  Escalas NRS e Likert. Pseudo-verossimilhança.
+  regressão beta; efeitos mistos; dados de escala;
+  escalas NRS e Likert; pseudoverossimilhança.
 keywords: >
-  Beta regression. Mixed effects. Scale data.
-  NRS and Likert scales. Pseudo-likelihood.
+  beta regression; mixed effects; scale data;
+  NRS and Likert scales; pseudo-likelihood.
 
 # ─── RESUMO / ABSTRACT ─────────────────────────────────────────────────────
+# Parágrafo único, de 150 a 500 palavras, sem citações e sem fórmulas que
+# não sejam indispensáveis.
 abstract: |
   `r if(knitr:::is_latex_output()) paste(readLines("00-abstract.Rmd"),
   collapse = '\n  ')`
@@ -65,16 +112,24 @@ foreignabstract: |
   collapse = '\n  ')`
 
 # ─── DESIGN DAS LEGENDAS ───────────────────────────────────────────────────
-# Devem os prefixos de figuras/tabelas ficar em maiúsculo (ex. FIGURA vs Figura)?
+# Os títulos de ilustrações, quadros e tabelas ficam sempre acima do
+# elemento, em maiúsculas: "FIGURA 1 – TÍTULO". Abaixo do elemento use
+# \fonte{...}, \nota{...} e \legenda{...}, nesta ordem.
+# Prefixo em maiúsculas (FIGURA 1) ou só com a inicial (Figura 1); adote um
+# único padrão em todo o trabalho.
 element_names_up: true
-# Posição do título das imagens, gráficos e tabelas ('top' ou 'bottom')
-fig_caption_position: 'top'
+# Numeração: sequencial no trabalho (FIGURA 1, FIGURA 2, ...), como nos
+# modelos do manual; com 'true' ela recomeça a cada capítulo (FIGURA 2.1).
+# numbering_by_chapter: true
 
 # ─── DEDICATÓRIA / AGRADECIMENTOS ──────────────────────────────────────────
 # Não use "| " no início de cada linha em thanks/dedication (gera \item no LaTeX e erro em modo final).
 dedication: |
   \textit{Dedico esta tese a Deus, fonte de toda sabedoria,
   e à minha querida esposa, Dorinha, companheira de todos os momentos.}
+# Trabalhos com apoio de agência de fomento (Capes, CNPq, Fundação
+# Araucária e outras) devem citar o apoio recebido nos agradecimentos
+# (Portaria Capes 206/2018).
 thanks: |
   Agradeço a Deus pela saúde e perseverança concedidas.
   Ao meu orientador, Professor Dr. Wagner Hugo Bonat, pela orientação dedicada.
@@ -86,12 +141,13 @@ thanks: |
 knit: "bookdown::render_book"
 site: bookdown::bookdown_site
 output:
+  # O template compila apenas com pdfLaTeX e com as citações do pandoc.
   ufprdown::thesis_pdf:
     latex_engine: pdflatex
 
 # ─── BIBLIOGRAFIA ──────────────────────────────────────────────────────────
 bibliography: ["bib/thesis.bib", "bib/references.bib", "bib/pkgs.bib"]
-csl: csl/apa.csl
+csl: csl/abnt-ufpr.csl
 link-citations: yes
 ---
 
@@ -130,7 +186,7 @@ Esta tese investiga modelos de regressão beta com efeitos aleatórios para
 a análise de dados de escala, tais como aqueles obtidos por meio de
 instrumentos como a *Numerical Rating Scale* (NRS) e escalas *Likert*.
 
-## Motivação e Contexto
+## Motivação e contexto
 
 A avaliação da dor em contextos clínicos é frequentemente realizada por
 meio de escalas numéricas ou visuais analógicas. Estes instrumentos produzem
@@ -140,53 +196,80 @@ dados que, após transformação adequada, podem ser modelados no intervalo $(0,
 
 ## Objetivos
 
-### Objetivo Geral
+### Objetivo geral
 
 Desenvolver, implementar e validar modelos de regressão beta com efeitos
 aleatórios para a análise de dados de escala.
 
-### Objetivos Específicos
+### Objetivos específicos
 
-1. Estender os modelos de regressão beta com efeitos aleatórios multivariados;
-2. Desenvolver métodos de estimação baseados em pseudo-verossimilhança;
-3. Implementar integração numérica via AGHQ e QMC;
-4. Validar por simulações Monte Carlo;
-5. Aplicar a dados reais de avaliação de dor;
-6. Disponibilizar no pacote R `betaregscale`.
+Os objetivos específicos desta tese são:
 
-## Contribuições da Tese
+a) estender os modelos de regressão beta com efeitos aleatórios multivariados;
+b) desenvolver métodos de estimação baseados em pseudoverossimilhança;
+c) implementar integração numérica por dois métodos:
+    - quadratura de Gauss-Hermite adaptativa;
+    - quase-Monte Carlo;
+d) validar os métodos por simulações de Monte Carlo;
+e) aplicar os modelos a dados reais de avaliação de dor;
+f) disponibilizar os métodos no pacote R `betaregscale`.
 
-- Formulação teórica de modelos beta mistos para dados de escala
-- Algoritmos eficientes de estimação via AGHQ e QMC
-- Pacote R `betaregscale` no CRAN
-- Estudos de simulação extensivos
-- Aplicações clínicas
+## Contribuições da tese
 
-## Organização do Documento
+As contribuições desta tese são:
 
-- **Capítulo \@ref(fundamentacao)**: Fundamentação teórica
-- **Capítulo \@ref(revisao)**: Revisão de literatura
-- **Capítulo \@ref(metodologia)**: Metodologia
-- **Capítulo \@ref(resultados)**: Resultados e discussão
-- **Capítulo \@ref(conclusao)**: Conclusão
+a) formulação teórica de modelos beta mistos para dados de escala;
+b) algoritmos eficientes de estimação via AGHQ e QMC;
+c) pacote R `betaregscale` no CRAN;
+d) estudos de simulação extensivos;
+e) aplicações clínicas.
+
+## Organização do documento
+
+O texto está organizado da seguinte forma:
+
+a) a Seção \@ref(fundamentacao) apresenta a fundamentação teórica;
+b) a Seção \@ref(revisao) traz a revisão de literatura;
+c) a Seção \@ref(metodologia) descreve a metodologia;
+d) a Seção \@ref(resultados) reúne os resultados e a discussão;
+e) a Seção \@ref(conclusao) apresenta a conclusão.
 
 ## Uso dos elementos textuais neste template
 
-Os capítulos seguintes trazem **exemplos didáticos** de como usar os
-elementos textuais na tese:
+As seções seguintes trazem exemplos de como usar os elementos textuais na
+tese, no formato do Manual de Normalização da UFPR (2. ed., 2024):
 
-- **Tabelas e quadros**: legenda (título) no `caption` do `kable()`;
-  nota explicativa no parágrafo seguinte (ex.: *Nota:* Fonte: ...);
-  parágrafo de descrição interpretando a tabela; referência com
-  `\@ref(tab:label)` ou `\@ref(qua:label)`.
-- **Figuras**: `fig.cap = "Título da figura."` no chunk; descrição e
-  nota no parágrafo seguinte (*Nota:* ...); referência com `\@ref(fig:label)`.
-- **Equações**: use `(\#eq:label)` após a equação e cite com
-  `\@ref(eq:label)`.
-- **Teoremas, definições, proposições**: ambientes `::: {.theorem #id}`;
-  cite com `\@ref(thm:id)`, `\@ref(def:id)`, etc.
-- **Algoritmos**: ambiente LaTeX `algorithm` com `\label{alg:id}`;
-  cite com `\@ref(alg:id)`.
-- **Citações bibliográficas**: `@autor2020` ou `[@autor2020]`; a
-  lista de referências é gerada automaticamente a partir dos arquivos
-  em `bibliography` no YAML.
+a) títulos de seção: primários (`#`) e secundários (`##`) saem em
+   maiúsculas; do terciário ao quinário (`###` a `#####`), escreva só a
+   primeira letra em maiúscula, pois o template não altera a caixa;
+b) alíneas: lista `a)`, `b)`, `c)` no Markdown, precedida de frase
+   terminada em dois-pontos; cada alínea começa com minúscula e termina com
+   ponto e vírgula, a última com ponto; subalíneas são itens com hífen
+   recuados quatro espaços e saem com traço;
+c) figuras: `fig.cap = "Título da figura"` no bloco de código, sem ponto
+   final; logo depois do bloco, `\fonte{O autor (2026).}` e, se houver,
+   `\nota{...}` e `\legenda{...}`, nesta ordem; referência com
+   `\@ref(fig:rotulo)`; dentro desses comandos as chaves `@autor2020` não
+   são convertidas, por isso escreva a fonte por extenso e cite a obra no
+   texto para que ela entre na lista de referências;
+d) tabelas (dados numéricos, sem linhas laterais) e quadros (informações
+   textuais, com linhas fechadas): título no `caption` do `kable()`, as
+   mesmas linhas `\fonte{}`, `\nota{}` e `\legenda{}` depois do bloco, e
+   referência com `\@ref(tab:rotulo)`;
+e) equações: `(\#eq:rotulo)` dentro da equação e `\@ref(eq:rotulo)` no
+   texto;
+f) teoremas, definições e proposições: ambientes `::: {.theorem #id}`,
+   citados com `\@ref(thm:id)`, `\@ref(def:id)` e similares;
+g) algoritmos: ambiente LaTeX `algorithm` com `\label{alg:id}`, citado com
+   `\@ref(alg:id)`;
+h) citações: `@autor2020` ou `[@autor2020]`; em uma citação de várias
+   obras, `[ver @autor2020, p. 3; @outro2018]`, elas saem em ordem
+   alfabética e, para o mesmo autor, cronológica;
+   a lista de referências é gerada a partir dos arquivos em `bibliography`
+   no YAML;
+i) notas de rodapé: `^[Texto da nota.]` no ponto da chamada.
+
+O título é escrito em caixa normal no `fig.cap` e no `caption`; o template
+o converte em maiúsculas e preserva fórmulas e referências cruzadas. Para
+manter a caixa de um trecho, como uma unidade de medida ou um nome
+científico, use `\NoCaseChange{mL}`.

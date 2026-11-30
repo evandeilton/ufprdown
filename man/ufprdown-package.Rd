@@ -56,9 +56,8 @@ Os seguintes campos estão disponíveis no cabeçalho YAML:
   \item{local}{Cidade e estado (ex: Curitiba PR)}
   \item{date_year}{Ano da defesa}
   \item{doc_type}{Tipo de documento: Tese, Dissertação, Trabalho de Conclusão de Curso ou Qualificação}
-  \item{level}{Nível: doutorado ou mestrado}
   \item{descr}{Descrição para folha de rosto}
-  \item{doc_mode}{Versão: defesa ou final}
+  \item{final_mode}{Versão: \code{false} para a defesa, \code{true} para a final}
   \item{coverimage}{Caminho para imagem de fundo da capa}
   \item{title}{Título da tese}
   \item{palavras-chave}{Palavras-chave em português}
@@ -66,8 +65,20 @@ Os seguintes campos estão disponíveis no cabeçalho YAML:
 }
 }
 
+\seealso{
+Useful links:
+\itemize{
+  \item \url{https://evandeilton.github.io/ufprdown/}
+}
+
+}
 \author{
 \strong{Maintainer}: José Evandeilton Lopes \email{evandeilton@gmail.com}
+
+Authors:
+\itemize{
+  \item José Evandeilton Lopes \email{evandeilton@gmail.com}
+}
 
 Other contributors:
 \itemize{

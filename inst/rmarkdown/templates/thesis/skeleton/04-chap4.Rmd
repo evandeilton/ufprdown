@@ -7,15 +7,15 @@ definições (\@ref(def:...)), teoremas (\@ref(thm:...)), tabelas
 
 O modelo gerador foi baseado na distribuição definida na Equação
 \@ref(eq:beta-pdf) e nas propriedades do Teorema \@ref(thm:teolem). A
-Tabela \@ref(tab:tabela-demo) e a Figura \@ref(fig:simulacao-demo) (no
-Capítulo \@ref(metodologia)) ilustram o comportamento dos estimadores.
+Tabela \@ref(tab:tabela-demo) e a Figura \@ref(fig:simulacao-demo) (na
+Seção \@ref(metodologia)) ilustram o comportamento dos estimadores.
 
-## Resultados das Simulações
+## Resultados das simulações
 
 A Tabela \@ref(tab:tabela-demo) apresenta viés relativo, EQM e cobertura
-do intervalo de confiança 95\% para os parâmetros do modelo. A **legenda**
-contém o título e uma **nota de rodapé** com a definição do cenário; o
-parágrafo seguinte **descreve** os resultados.
+do intervalo de confiança 95\% para os parâmetros do modelo. O título
+identifica o conteúdo, a nota define o cenário e o parágrafo seguinte
+descreve os resultados.
 
 ```{r tabela-demo, echo=FALSE}
 tab <- data.frame(
@@ -25,7 +25,7 @@ tab <- data.frame(
   Cobertura = c("94,8\\%", "95,2\\%", "93,1\\%")
 )
 knitr::kable(tab,
-  caption = "Resultados de simulação (cenário I): viés relativo, EQM e cobertura do IC 95%.",
+  caption = "Resultados de simulação no cenário I: viés relativo, EQM e cobertura do IC 95\\%",
   col.names = c("Parâmetro", "Viés rel. (\\%)", "EQM", "Cobertura IC 95\\%"),
   escape = FALSE,
   align = "lccc",
@@ -33,21 +33,23 @@ knitr::kable(tab,
 )
 ```
 
-*Nota:* Cenário I: n = 100 grupos, m_i = 5 observações por grupo. EQM: erro quadrático médio. Fonte: o autor.
+\fonte{O autor (2026).}
+\nota{Cenário I: 100 grupos com 5 observações por grupo.}
+\legenda{EQM: erro quadrático médio; IC: intervalo de confiança.}
 
 A Tabela \@ref(tab:tabela-demo) indica que os estimadores apresentam baixo
 viés e cobertura próxima do nominal (95\%). O parâmetro de efeito aleatório
 ($\sigma^2_b$) tem cobertura ligeiramente menor, o que é comum em amostras
 de tamanho moderado.
 
-## Algoritmo Proposto
+## Algoritmo proposto
 
 Para a estimação dos parâmetros, utilizou-se o Algoritmo \@ref(alg:em-algo).
 A verossimilhança marginal (Equação \@ref(eq:veross-marg)) é aproximada
 numericamente no E-step.
 
 \begin{algorithm}[H]
-\caption{Algoritmo EM para estimação em modelos beta mistos}
+\caption{Algoritmo EM para estimação em modelos beta mistos com parâmetros $\btheta$}
 \label{alg:em-algo}
 \begin{algorithmic}[1]
 \REQUIRE Valores iniciais $\btheta^{(0)}$
@@ -59,18 +61,50 @@ numericamente no E-step.
 \ENDWHILE
 \RETURN $\hat{\btheta} = \btheta^{(t)}$
 \end{algorithmic}
+\fonte{O autor (2026).}
 \end{algorithm}
 
 O Algoritmo \@ref(alg:em-algo) repete o E-step e o M-step até convergência.
-Referencie algoritmos no texto com `\@ref(alg:label)`.
+Referencie algoritmos no texto com `\@ref(alg:rotulo)`.
 
-## Figura de Resultados
+## Tabela em mais de uma página
+
+Uma tabela que continua na página seguinte repete o título e o cabeçalho
+em todas as páginas, com a palavra "continua" na primeira, "continuação"
+nas intermediárias e "conclusão" na última, e só é fechada embaixo na
+última página. Em um `longtable`, o comando `\cabecalhotabela` monta os
+três cabeçalhos, como na Tabela \@ref(tab:cenarios-sim); as marcas ficam
+corretas a partir da segunda compilação e desaparecem se a tabela couber em
+uma página. A opção `repeat_header` do pacote `kableExtra` não serve a esse
+fim, pois imprime "(continued)"; tabelas que ocupam mais de uma página
+devem ser escritas como `longtable` com `\cabecalhotabela`.
+
+```{r cenarios-sim, echo=FALSE, results='asis'}
+cen <- expand.grid(m = c(5, 10, 20), n = c(25, 50, 100, 200),
+                   phi = c(5, 15, 30, 60, 120))
+cen <- cen[order(cen$phi, cen$n, cen$m), ]
+linhas <- sprintf("%d & %d & %d & %d \\\\", seq_len(nrow(cen)),
+                  cen$n, cen$m, cen$phi)
+cat("\\begin{longtable}{rrrr}",
+    "\\cabecalhotabela{tab:cenarios-sim}{Cenários do estudo de simulação}{%",
+    "  \\toprule Cenário & Grupos & Observações por grupo & $\\phi$ \\\\ \\midrule}",
+    "\\endfoot",
+    "\\bottomrule",
+    "\\endlastfoot",
+    linhas,
+    "\\end{longtable}",
+    sep = "\n")
+```
+
+\fonte{O autor (2026).}
+
+## Figura de resultados
 
 A Figura \@ref(fig:resultados-demo) ilustra um exemplo de gráfico de
-resultados (ajuste do modelo). A legenda inclui título e nota de rodapé;
-o texto abaixo da figura descreve o que o leitor deve observar.
+resultados (ajuste do modelo). O texto abaixo da figura descreve o que o
+leitor deve observar.
 
-```{r resultados-demo, echo=FALSE, fig.cap="Valores observados versus valores ajustados no exemplo de regressão beta.", fig.height=4}
+```{r resultados-demo, echo=FALSE, fig.cap="Valores observados e valores ajustados no exemplo de regressão beta", fig.height=4}
 set.seed(42)
 n <- 80
 x <- runif(n, -1, 1)
@@ -86,11 +120,14 @@ plot(y, fit_mu, pch = 19, col = rgb(0,0,0.5,0.6),
 abline(0, 1, lty = 2, col = "gray40", lwd = 2)
 ```
 
+\fonte{O autor (2026).}
+\legenda{Linha tracejada: identidade (ajuste perfeito).}
+
 A Figura \@ref(fig:resultados-demo) mostra a relação entre valores
-observados e ajustados. *Nota:* Linha tracejada: identidade (ajuste perfeito). Fonte: o autor. Pontos próximos da linha tracejada indicam bom ajuste. Em um capítulo real, inclua análise crítica e comparação com a literatura.
+observados e ajustados. Pontos próximos da linha tracejada indicam bom ajuste. Em um capítulo real, inclua análise crítica e comparação com a literatura.
 
 ## Discussão
 
 Sintetize aqui como os resultados se relacionam com a fundamentação
 (Equação \@ref(eq:link-reg), Teorema \@ref(thm:teolem)) e com a
-revisão de literatura (@ferrari2004beta; @cribari2010beta).
+revisão de literatura [@ferrari2004beta; @cribari2010beta].

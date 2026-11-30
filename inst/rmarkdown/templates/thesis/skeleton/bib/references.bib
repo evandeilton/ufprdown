@@ -1,10 +1,37 @@
 % =============================================================================
-% referencias.bib — Referências fundamentais
+% references.bib: example entries for the style csl/abnt-ufpr.csl
+% (UFPR normalization manual, 2nd ed., 2024; ABNT NBR 6023:2018).
+%
+% Writing rules that the style depends on:
+%   - titles as they must be printed: capitals only in the first word and in
+%     proper nouns; names that must keep their case go in braces, {R};
+%   - particles of Portuguese surnames outside braces, "da Silva, G. P.",
+%     printed as "SILVA, G. P. da"; compound surnames in braces,
+%     "{van der Vaart}, A. W.", printed as "VAN DER VAART, A. W.";
+%   - edition as a number, edition = {2}, printed as "2. ed.";
+%   - pages with two hyphens, pages = {799--815};
+%   - online documents without DOI: url and urldate (YYYY-MM-DD);
+%   - place of publication in address, when the document has one;
+%   - publishers and institutions with "and" in double braces,
+%     publisher = {{Chapman and Hall}}, so that the name is not split;
+%   - date as it appears in the document; when the document has no date,
+%     type an approximate one in brackets in year, year = {[2021?]},
+%     year = {[ca 1960]}, year = {[199-]} or year = {[19--]}; an entry
+%     without year prints "[s.d.]";
+%   - thesis and dissertation: kind, degree and area in type,
+%     type = {Tese (Doutorado em Educação)}; without type, @phdthesis prints
+%     "Tese (Doutorado)" and @mastersthesis "Dissertação (Mestrado)";
+%   - paper in proceedings: name of the event in eventtitle, its number in
+%     number, its year in eventdate and its city in venue, with booktitle =
+%     {Anais} (or Proceedings, Resumos), printed as "In: EVENT, 2., 1984,
+%     Brasília. Anais [...]. Brasília: Embrapa, 1984."; an entry with
+%     booktitle only prints "In: Booktitle", without the event data.
 % =============================================================================
 
+% Journal article (manual 9.7.12).
 @article{ferrari2004beta,
-  author   = {S. L. P. Ferrari and F. Cribari-Neto},
-  title    = {Beta Regression for Modelling Rates and Proportions},
+  author   = {Ferrari, S. L. P. and Cribari-Neto, F.},
+  title    = {Beta regression for modelling rates and proportions},
   journal  = {Journal of Applied Statistics},
   volume   = {31},
   number   = {7},
@@ -14,8 +41,8 @@
 }
 
 @article{cribari2010beta,
-  author   = {F. Cribari-Neto and A. Zeileis},
-  title    = {Beta Regression in {R}},
+  author   = {Cribari-Neto, F. and Zeileis, A.},
+  title    = {Beta regression in {R}},
   journal  = {Journal of Statistical Software},
   volume   = {34},
   number   = {2},
@@ -25,8 +52,8 @@
 }
 
 @article{bonat2016multivariate,
-  author   = {W. H. Bonat and B. J{\o}rgensen},
-  title    = {Multivariate Covariance Generalized Linear Models},
+  author   = {Bonat, W. H. and J{\o}rgensen, B.},
+  title    = {Multivariate covariance generalized linear models},
   journal  = {Journal of the Royal Statistical Society: Series C},
   volume   = {65},
   number   = {5},
@@ -35,11 +62,88 @@
   doi      = {10.1111/rssc.12145}
 }
 
-@manual{rcore2025,
-  title        = {{R}: A Language and Environment for Statistical Computing},
-  author       = {{R Core Team}},
-  organization = {R Foundation for Statistical Computing},
-  address      = {Vienna, Austria},
-  year         = {2025},
-  url          = {https://www.R-project.org/}
+% Software (manual 9.7.67): version, publisher, URL and access date.
+@software{rcore2025,
+  author    = {{R Core Team}},
+  title     = {{R}: a language and environment for statistical computing},
+  version   = {4.5.0},
+  publisher = {R Foundation for Statistical Computing},
+  address   = {Vienna},
+  year      = {2025},
+  url       = {https://www.R-project.org/},
+  urldate   = {2026-11-29}
+}
+
+% Book (manual 9.7.1): edition as a number, from the second on.
+@book{mccullagh1989,
+  author    = {McCullagh, P. and Nelder, J. A.},
+  title     = {Generalized linear models},
+  edition   = {2},
+  publisher = {{Chapman and Hall}},
+  address   = {London},
+  year      = {1989}
+}
+
+% Book chapter (manual 9.7.2): editors of the book in editor.
+@incollection{bitar1998,
+  author    = {Bitar, O. Y. and Ortega, R. D. E.},
+  title     = {Gestão ambiental},
+  editor    = {de Oliveira, A. M. and de Brito, S. N. A.},
+  booktitle = {Geologia de engenharia},
+  publisher = {ABGE},
+  address   = {São Paulo},
+  year      = {1998},
+  pages     = {499--508}
+}
+
+% Paper in proceedings (manual 9.7.9): event in eventtitle, its number in
+% number, year in eventdate, place in venue; booktitle is "Anais",
+% "Proceedings" or the like.
+@inproceedings{orlando1984,
+  author     = {{Orlando Filho}, J. and Leme, E. J. de A.},
+  title      = {Utilização agrícola dos resíduos da agroindústria canavieira},
+  eventtitle = {Simpósio sobre Fertilizantes na Agricultura Brasileira},
+  number     = {2},
+  eventdate  = {1984},
+  venue      = {Brasília},
+  booktitle  = {Anais},
+  publisher  = {Embrapa},
+  address    = {Brasília},
+  year       = {1984},
+  pages      = {451--475}
+}
+
+% Thesis or dissertation (manual 9.7.6): kind, degree and area in type;
+% number of leaves in pagetotal.
+@phdthesis{stroparo2018,
+  author    = {Stroparo, E. M.},
+  title     = {Políticas públicas de inclusão e indicadores de acessibilidade:
+               uma análise nas bibliotecas universitárias},
+  type      = {Tese (Doutorado em Educação)},
+  school    = {Universidade Federal do Paraná},
+  address   = {Curitiba},
+  year      = {2018},
+  pagetotal = {332}
+}
+
+% Technical report (manual 9.7.5).
+@techreport{moura1989,
+  author      = {Moura, M. F. and Evangelista, S. R. M. and Ternes, S.},
+  title       = {Manutenção de software},
+  type        = {Relatório técnico},
+  institution = {UNICAMP-FEE-DCA},
+  address     = {Campinas},
+  year        = {1989}
+}
+
+% Preprint (manual 9.7.12.1): type = {preprint}, server in organization,
+% full date in date.
+@online{wood2017,
+  author       = {Wood, T. J. and Goulson, D.},
+  title        = {The environmental risks of neonicotinoid pesticides: a
+                  review of the evidence post-2013},
+  type         = {preprint},
+  organization = {bioRxiv},
+  date         = {2017-11-13},
+  doi          = {10.1101/098897}
 }

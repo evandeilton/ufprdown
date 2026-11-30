@@ -1,0 +1,78 @@
+<!--
+Apêndice opcional: declaração de uso de inteligência artificial.
+
+Estrutura baseada no modelo do Apêndice A do guia "IA para elaboração de
+trabalhos acadêmicos" (SiBi/UFPR, 2026), seção 9.2. O guia recomenda
+descrever na metodologia os usos em coleta, tratamento e análise de dados
+ou em código, e apresentar a declaração específica no local definido pela
+instituição ou pelo programa; na falta de orientação, sugere uma seção ao
+final do texto, antes das referências, ou um apêndice próprio quando o
+registro for extenso.
+
+Para incluir este apêndice, ative a linha correspondente em rmd_files no
+_bookdown.yml. Este arquivo vem depois de 98-appendix.Rmd, que abre os
+apêndices. Preencha os campos entre colchetes, repita o registro para cada
+ferramenta ou finalidade e apague estas orientações.
+-->
+
+# Declaração de uso de inteligência artificial {#ap-ia}
+
+## Identificação do trabalho
+
+Título: [título completo do trabalho].
+
+Autor: [nome completo].
+
+Instituição e programa: [instituição e programa de pós-graduação].
+
+Natureza do trabalho: [tese ou dissertação].
+
+## Declaração das utilizações
+
+Declaro que ferramentas de inteligência artificial foram usadas na
+elaboração deste trabalho, nas atividades registradas a seguir. Cada
+registro informa a finalidade do uso, a participação no conteúdo
+apresentado e a conferência feita pelo autor.
+
+Registro de utilização:
+
+a) ferramenta: [nome, organização responsável e modelo ou versão; se a
+   versão não for conhecida, registrar isso];
+b) período: [data ou intervalo de uso];
+c) etapa e localização no trabalho: [etapa da pesquisa e seções, figuras,
+   quadros, tabelas ou códigos envolvidos];
+d) finalidade e atividade: [o que foi pedido à ferramenta e que material
+   lhe foi fornecido];
+e) aproveitamento dos resultados: [o que foi incorporado, adaptado ou
+   descartado e em que extensão];
+f) verificação pelo autor: [como os resultados foram conferidos: consulta
+   às fontes originais, comparação com os dados, revisão conceitual,
+   conferência de traduções, recálculo ou teste de códigos];
+g) registros complementares: [onde estão guardados os comandos, as
+   respostas relevantes e as decisões tomadas, respeitada a
+   confidencialidade].
+
+## Cuidados com os dados e materiais
+
+[Descrever as medidas adotadas com os dados e materiais fornecidos às
+ferramentas: remoção de identificadores pessoais, uso de dados públicos ou
+fictícios, limitação dos trechos compartilhados e respeito às autorizações
+aplicáveis. Se nenhum dado da pesquisa ou material de terceiros foi
+compartilhado, dizer isso.]
+
+## Revisão e responsabilidade do autor
+
+Declaro que todo conteúdo incorporado com apoio de inteligência artificial
+passou pela revisão e pela verificação descritas acima. A escolha das
+fontes, os procedimentos metodológicos, a interpretação dos resultados e as
+conclusões são decisões do autor.
+
+Respondo pelo conteúdo final, incluída a exatidão das informações e a
+correspondência entre citações e referências. O uso das ferramentas
+declaradas não lhes confere autoria nem dispensa a citação das fontes que
+fundamentam o trabalho. Este registro corresponde às utilizações
+efetivamente feitas e acompanha a versão final do trabalho.
+
+[Cidade], [dia] de [mês] de [ano].
+
+[Nome do autor]

@@ -1,14 +1,19 @@
 Package: ufprdown
 Title: R Markdown Thesis Template for UFPR using Bookdown
-Version: 0.1.4
+Version: 0.2.0
 Authors@R: c(
     person("José Evandeilton", "Lopes", email = "evandeilton@gmail.com", 
-           role = c("cre", "aut")))
+           role = c("cre", "aut")),
+    person("Chester", "Ismay", role = "ctb",
+           comment = "Original thesisdown author"),
+    person("Luiz", "Droubi", role = "ctb",
+           comment = "ufscdown author"))
 Description: Using the bookdown package and the PPGInf/UFPR LaTeX template,
     this package provides an R Markdown thesis template for producing
     dissertations and theses at the Universidade Federal do Paraná (UFPR).
     It supports reproducible research with embedded R code for plots and
-    analyses, while following the UFPR formatting guidelines.
+    analyses, while following the UFPR normalization manual (2nd edition,
+    2024), including ABNT citations and references.
 Maintainer: José Evandeilton Lopes <evandeilton@gmail.com>
 Depends:
     R (>= 3.5.0)
@@ -25,6 +30,6 @@ Suggests:
     ggplot2,
     dplyr
 VignetteBuilder: knitr
-SystemRequirements: pandoc (>= 2.0) - http://pandoc.org
-RoxygenNote: 7.3.3
+SystemRequirements: pandoc (>= 2.19.1) - https://pandoc.org
 URL: https://evandeilton.github.io/ufprdown/
+Config/roxygen2/version: 8.1.0

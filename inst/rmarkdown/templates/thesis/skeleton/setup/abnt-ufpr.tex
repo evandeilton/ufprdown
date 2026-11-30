@@ -1,0 +1,307 @@
+% =============================================================================
+% abnt-ufpr.tex — ilustrações, quadros, tabelas e suas listas conforme o
+% Manual de Normalização de Documentos Científicos da UFPR (SiBi, 2. ed.,
+% 2024), citado nos comentários como "Man.".
+% Carregado pelo template.tex depois de setup/packages.tex. Em uso normal,
+% este arquivo não deve ser modificado.
+% =============================================================================
+
+\makeatletter
+
+\RequirePackage{etoolbox}
+\RequirePackage{textcase}
+\RequirePackage{float}
+\RequirePackage{longtable}
+\RequirePackage{caption}
+\RequirePackage{atbegshi}
+
+% ── Quadros ──────────────────────────────────────────────────────────────────
+% Tipo flutuante próprio, com lista própria (Man. 10.1; 4.13 b).
+\@ifundefined{quadro}{\newfloat{quadro}{htbp}{loq}}{}
+\providecommand{\listquadroname}{LISTA DE QUADROS}
+\providecommand{\listofquadros}{}
+\renewcommand{\listofquadros}{\chapter*{\listquadroname}\@starttoc{loq}}
+
+% ── Numeração ────────────────────────────────────────────────────────────────
+% Ilustrações, quadros e tabelas numerados em sequência única no trabalho
+% (FIGURA 1, FIGURA 2, ...; Man. 10, 10.1 e 11). Com \ufprnumberbychaptertrue,
+% definido pelo template (YAML numbering_by_chapter), a numeração recomeça
+% a cada capítulo (FIGURA 2.1).
+\@ifundefined{ifufprnumberbychapter}{\newif\ifufprnumberbychapter}{}
+\ifufprnumberbychapter
+  \counterwithin{quadro}{chapter}
+  \@ifundefined{c@algorithm}{}{\counterwithin{algorithm}{chapter}}
+\else
+  \counterwithout{figure}{chapter}
+  \counterwithout{table}{chapter}
+  \counterwithout{quadro}{chapter}
+\fi
+
+% ── Legendas ─────────────────────────────────────────────────────────────────
+% "FIGURA 1 – TÍTULO": traço, título em maiúsculas, tamanho 10, espaço
+% simples, na parte superior (Man. 10 b; 10.1 c, d; 11 d). \MakeTextUppercase
+% preserva matemática, \ref e \label; use \NoCaseChange{...} para manter a
+% caixa de um trecho (unidades, nomes científicos).
+\DeclareCaptionTextFormat{ufprupper}{\MakeTextUppercase{#1}}
+\captionsetup{
+  format        = plain,
+  labelsep      = endash,
+  textformat    = ufprupper,
+  font          = {footnotesize,singlespacing},
+  skip          = 6pt,
+  justification = centering,
+  singlelinecheck = false
+}
+% título da tabela alinhado à margem esquerda da tabela (Man. 11 d)
+\captionsetup[table]{justification=raggedright}
+% algoritmos seguem o mesmo padrão dos demais títulos
+\captionsetup[ruled]{font=footnotesize,labelfont=md,labelsep=endash,textformat=ufprupper,
+  justification=raggedright,singlelinecheck=false}
+% sublegendas (a), (b) mantêm a caixa do texto
+\@ifpackageloaded{subcaption}{%
+  \captionsetup[sub]{textformat=simple,labelsep=space,justification=centering,
+    singlelinecheck=true}}{}
+
+% título sempre acima do elemento, onde quer que \caption apareça
+\floatstyle{plaintop}
+\restylefloat{figure}
+\restylefloat{table}
+\restylefloat{quadro}
+
+% elementos inseridos junto ao trecho que os cita (Man. 10; 11 a)
+\floatplacement{figure}{H}
+\floatplacement{table}{H}
+\floatplacement{quadro}{H}
+
+% uma linha em branco antes do título e depois da fonte (Man. 3.2 f, g)
+\AtBeginDocument{%
+  \setlength{\intextsep}{\baselineskip}%
+  \setlength{\textfloatsep}{\baselineskip}%
+  \setlength{\LTpre}{\baselineskip}%
+  \setlength{\LTpost}{\baselineskip}%
+  % título do longtable na largura do texto, medida depois de definidas as
+  % margens, para começar na margem esquerda da tabela (Man. 11 d)
+  \setlength{\LTcapwidth}{\linewidth}}
+
+% ── Tabelas e quadros ────────────────────────────────────────────────────────
+% Tabela alinhada à margem esquerda do texto (Man. 11 c): dentro do ambiente
+% table, \centering passa a alinhar à esquerda; longtable idem.
+\AtBeginEnvironment{table}{\let\centering\raggedright}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{\fill}
+
+% conteúdo de tabelas e quadros em tamanho 10 e espaço simples (Man. 3.1 d;
+% 10.1; 11 f); as listas de siglas e de símbolos mantêm o tamanho 12
+\@ifundefined{ifufpr@inlist}{\newif\ifufpr@inlist}{}
+\newcommand{\ufpr@tabfont}{\ifufpr@inlist\else\footnotesize\setstretch{1}\fi}
+\newcommand{\ufpr@floattabfont}{%
+  \ifx\@captype\@undefined\else
+    \ufpr@tabfont
+    % folga entre o texto e as linhas que fecham o quadro
+    \def\ufpr@tempa{quadro}%
+    \ifx\@captype\ufpr@tempa\renewcommand{\arraystretch}{1.2}\fi
+  \fi}
+\AtBeginEnvironment{tabular}{\ufpr@floattabfont}
+\AtBeginEnvironment{tabular*}{\ufpr@floattabfont}
+\AtBeginEnvironment{tabularx}{\ufpr@floattabfont}
+\AtBeginEnvironment{longtable}{\ufpr@tabfont}
+
+% ── Tabela na largura do texto ──────────────────────────────────────────────
+% Mesmo uso do tabular, com a folga repartida entre as colunas; a tabela
+% continua alinhada à margem esquerda (Man. 11 c).
+% Uso: \begin{tabelalarga}{lrr} ... \end{tabelalarga}
+\newenvironment{tabelalarga}[2][c]{%
+  \begin{tabular*}{\linewidth}[#1]{@{\extracolsep{\fill}}#2}}{\end{tabular*}}
+
+% ── Fonte, nota e legenda ────────────────────────────────────────────────────
+% Linhas abaixo do elemento, nesta ordem (Man. 10 c; 10.1; 11 e): tamanho 10,
+% espaço simples; centralizadas em ilustrações e quadros, à esquerda em
+% tabelas. Uso: \fonte{O autor (2026).} \nota{...} \legenda{...}
+% Dentro do ambiente flutuante, a linha entra no próprio elemento; logo
+% depois dele (bloco de código do knitr, tabela do pandoc), junta-se ao
+% elemento anterior.
+\newcommand{\ufpr@lastfloat}{figure}
+\newcommand{\ufpr@marklast}[2]{\AtEndEnvironment{#1}{\gdef\ufpr@lastfloat{#2}}}
+\ufpr@marklast{figure}{figure}
+\ufpr@marklast{table}{table}
+\ufpr@marklast{quadro}{quadro}
+% uma longtable pode ser tabela ou quadro, conforme \LTcaptype
+\AtEndEnvironment{longtable}{\xdef\ufpr@lastfloat{\LTcaptype}}
+\ufpr@marklast{algorithm}{figure}
+
+\newcommand{\ufpr@setline}[1]{%
+  \normalfont\footnotesize\setstretch{1}\parindent\z@\parskip\z@
+  \edef\ufpr@tempa{#1}\def\ufpr@tempb{table}%
+  \ifx\ufpr@tempa\ufpr@tempb\raggedright\else\centering\fi}
+
+% o salto final, 1sp maior que o normal, identifica linhas consecutivas,
+% que se seguem sem espaço extra
+\newcommand{\ufpr@floatline}[2]{%
+  \par
+  \ifx\@captype\@undefined
+    \ifdim\lastskip=\dimexpr\intextsep+1sp\relax
+      \vskip-\lastskip\nobreak
+    \else
+      \ifdim\lastskip>\z@ \vskip-\lastskip \fi
+      \nobreak\vskip 3pt\nobreak
+    \fi
+    \begingroup\ufpr@setline{\ufpr@lastfloat}#1: #2\par\endgroup
+    \vskip\dimexpr\intextsep+1sp\relax
+  \else
+    \expandafter\ifx\csname fst@\@captype\endcsname\ufpr@ruledstyle
+      % elemento com fios (algoritmo): a linha sai abaixo do fio inferior
+      \g@addto@macro\ufpr@ruledlines{%
+        \begingroup\ufpr@setline{\@captype}#1: #2\par\endgroup}%
+    \else
+      \ifdim\lastskip=1sp \else \vskip 3pt \fi
+      \begingroup\ufpr@setline{\@captype}#1: #2\par\endgroup
+      \vskip 1sp
+    \fi
+  \fi}
+
+% Linhas pedidas dentro de um elemento com fios, impressas depois do fio
+% inferior, como nos demais elementos (Man. 10 c).
+\newcommand{\ufpr@ruledlines}{}
+\def\ufpr@ruledstyle{\fs@ruled}
+\newcommand{\ufpr@ruledflush}{%
+  \ifx\ufpr@ruledlines\@empty\else
+    \vskip 3pt \ufpr@ruledlines \global\let\ufpr@ruledlines\@empty
+  \fi}
+\g@addto@macro\fs@ruled{%
+  \def\@fs@post{\kern2pt\hrule\relax\ufpr@ruledflush}}
+
+\newcommand{\fonte}[1]{\ufpr@floatline{FONTE}{#1}}
+\newcommand{\nota}[1]{\ufpr@floatline{NOTA}{#1}}
+\newcommand{\legenda}[1]{\ufpr@floatline{LEGENDA}{#1}}
+
+% ── Listas de ilustrações, quadros e tabelas ─────────────────────────────────
+% Entradas "QUADRO 1 – TÍTULO .... 20" (Man. 4.13 e; 4.14).
+\contentsuse{quadro}{loq}
+\ufprlistentry{quadro}{\@nameuse{fname@quadro}}
+\@ifundefined{c@algorithm}{}{%
+  \contentsuse{algorithm}{loa}%
+  \ufprlistentry{algorithm}{\@nameuse{fname@algorithm}}%
+  \providecommand{\listalgorithmname}{LISTA DE ALGORITMOS}%
+  \renewcommand{\listofalgorithms}{%
+    \chapter*{\listalgorithmname}\@starttoc{loa}}}
+
+% Imprime uma lista só quando ela tem entradas; listas são opcionais e uma
+% lista vazia não deve gerar página. #1: extensão do arquivo; #2: comando.
+% Cada entrada gravada por \addcontentsline marca a lista; no fim do
+% documento a marca vai para o arquivo .aux, lido na compilação seguinte.
+\newcommand{\ufpr@listhad}[1]{\global\@namedef{ufpr@had@#1}{1}}
+\newcommand{\ufprlistifany}[2]{%
+  \@ifundefined{ufpr@had@#1}{}{#2\clearpage}%
+  \AtEndDocument{\ufpr@listcheck{#1}}}
+
+% pede nova compilação quando uma lista passa a ter ou deixa de ter entradas
+\newcommand{\ufpr@rerun}{%
+  \@latex@warning@no@line{Lists or table marks have changed.
+    Rerun to get them right}}
+\let\ufpr@addcontentsline\addcontentsline
+\renewcommand{\addcontentsline}[3]{%
+  \global\@namedef{ufpr@has@#1}{1}%
+  \ufpr@addcontentsline{#1}{#2}{#3}}
+\newcommand{\ufpr@listcheck}[1]{%
+  \@ifundefined{ufpr@has@#1}{}{%
+    \if@filesw\immediate\write\@mainaux{\string\ufpr@listhad{#1}}\fi}%
+  \edef\ufpr@tempa{\@ifundefined{ufpr@has@#1}{0}{1}}%
+  \edef\ufpr@tempb{\@ifundefined{ufpr@had@#1}{0}{1}}%
+  \ifx\ufpr@tempa\ufpr@tempb\else\ufpr@rerun\fi}
+
+% ── Tabelas em mais de uma página ────────────────────────────────────────────
+% Título e cabeçalho repetidos, com "(continua)" na primeira página,
+% "(continuação)" nas intermediárias e "(conclusão)" na última (Man. 11 g).
+% Em um longtable:
+%
+%   \begin{longtable}{lrr}
+%   \cabecalhotabela{tab:rotulo}{Título da tabela}{%
+%     \toprule A & B & C \\ \midrule}
+%   \endfoot                 % sem fecho inferior antes da última página
+%   \bottomrule \endlastfoot
+%   ... linhas ...
+%   \end{longtable}
+%
+% As páginas inicial e final de cada tabela vêm do arquivo .aux; as marcas
+% ficam corretas a partir da segunda compilação e somem se a tabela couber
+% em uma página.
+\newcounter{ufprlt}
+\newif\ifufpr@inLT
+\newbox\ufpr@LT@lasthead
+\ifcsname seq_new:c\endcsname
+  \csname seq_new:c\endcsname{g__tbl_ufpr@LT@lasthead_rows_seq}%
+\fi
+% cabeçalho usado só na última página da tabela
+\def\endlasthead{\LT@end@hd@ft\ufpr@LT@lasthead}
+
+\AtBeginEnvironment{longtable}{%
+  \global\advance\c@ufprlt\@ne
+  \global\setbox\ufpr@LT@lasthead\box\voidb@x
+  \global\ufpr@inLTtrue}
+\AfterEndEnvironment{longtable}{%
+  \global\ufpr@inLTfalse
+  \global\setbox\ufpr@LT@lasthead\box\voidb@x}
+
+% registra no .aux a página em que a tabela começa e a em que termina
+\newcommand{\ufpr@ltpage}[3]{\global\@namedef{ufpr@lt@#1@#2}{#3}}
+\newcommand{\ufpr@ltwrite}[1]{%
+  \if@filesw
+    \protected@write\@auxout{}%
+      {\string\ufpr@ltpage{#1}{\arabic{ufprlt}}{\noexpand\the\c@page}}%
+  \fi}
+\newcommand{\ufpr@ltget}[1]{%
+  \ifcsname ufpr@lt@#1@\arabic{ufprlt}\endcsname
+    \csname ufpr@lt@#1@\arabic{ufprlt}\endcsname
+  \else 0\fi}
+\newcommand{\ufpr@ifltbreaks}{%
+  \ifnum\numexpr\ufpr@ltget{first}\relax=\numexpr\ufpr@ltget{last}\relax
+    \expandafter\@secondoftwo
+  \else
+    \expandafter\@firstoftwo
+  \fi}
+% pede nova compilação enquanto as páginas registradas mudarem
+\newif\ifufpr@ltchanged
+\AtEndDocument{%
+  \def\ufpr@ltpage#1#2#3{%
+    \def\reserved@a{#3}%
+    \expandafter\ifx\csname ufpr@lt@#1@#2\endcsname\reserved@a
+    \else\global\ufpr@ltchangedtrue\@tempswatrue\fi}}
+\ifdefined\AddToHook
+  \AddToHook{enddocument/afteraux}{\ifufpr@ltchanged\ufpr@rerun\fi}
+\fi
+\let\ufpr@orig@endlongtable\endlongtable
+\def\endlongtable{%
+  \crcr\noalign{\ufpr@ltwrite{last}}%
+  \ufpr@orig@endlongtable}
+
+% na página final, o cabeçalho de continuação dá lugar ao de conclusão
+\AtBeginShipout{%
+  \ifufpr@inLT
+    \ifvoid\ufpr@LT@lasthead\else
+      \ifnum\numexpr\c@page+1\relax=\numexpr\ufpr@ltget{last}\relax
+        \global\setbox\LT@head\box\ufpr@LT@lasthead
+      \fi
+    \fi
+  \fi}
+
+% marcas, alinhadas à direita da tabela, em linha própria sob o título
+\newcommand{\ufpr@ltmark}[1]{%
+  \multicolumn{\LT@cols}{@{}r@{}}{(#1)}\\}
+\newcommand{\tabelacontinua}{%
+  \noalign{\ufpr@ltwrite{first}}%
+  \ufpr@ifltbreaks{\ufpr@ltmark{continua}}{}}
+\newcommand{\tabelacontinuacao}{\ufpr@ltmark{continua\c{c}\~ao}}
+\newcommand{\tabelaconclusao}{\ufpr@ltmark{conclus\~ao}}
+
+% título e cabeçalho das três situações de uma só vez
+% #1: rótulo para referência cruzada (pode ficar vazio); #2: título;
+% #3: linhas do cabeçalho das colunas
+\newcommand{\cabecalhotabela}[3]{%
+  \caption{#2}\if\relax\detokenize{#1}\relax\else\label{#1}\fi\\
+  \tabelacontinua #3\endfirsthead
+  \caption[]{#2}\\
+  \tabelacontinuacao #3\endhead
+  \caption[]{#2}\\
+  \tabelaconclusao #3\endlasthead}
+
+\makeatother
