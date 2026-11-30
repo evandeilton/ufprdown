@@ -1,7 +1,9 @@
-# Gera a tese em formato Word
+# Render the thesis as a Word document
 
-Função usada no campo `output` do cabeçalho YAML do arquivo Rmd
-principal para gerar uma versão Microsoft Word da tese.
+Output format for the `output` field of the YAML header of the main Rmd
+file. It builds a Microsoft Word version of the thesis. Citations follow
+the same ABNT style as
+[`thesis_pdf`](https://evandeilton.github.io/ufprdown/reference/thesis_pdf.md).
 
 ## Usage
 
@@ -13,18 +15,18 @@ thesis_word(...)
 
 - ...:
 
-  Argumentos adicionais passados para
+  Further arguments passed to
   [`word_document2`](https://pkgs.rstudio.com/bookdown/reference/html_document2.html).
 
 ## Value
 
-Um documento Word
+A Word document.
 
 ## Examples
 
 ``` r
 if (FALSE) { # \dontrun{
-# No cabeçalho YAML:
+# In the YAML header:
 # output:
 #   ufprdown::thesis_word: default
 } # }

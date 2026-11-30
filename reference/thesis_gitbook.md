@@ -1,7 +1,9 @@
-# Gera a tese como página web (gitbook)
+# Render the thesis as a web page (gitbook)
 
-Função usada no campo `output` do cabeçalho YAML do arquivo Rmd
-principal para gerar uma versão web interativa da tese.
+Output format for the `output` field of the YAML header of the main Rmd
+file. It builds an interactive web version of the thesis. Citations
+follow the same ABNT style as
+[`thesis_pdf`](https://evandeilton.github.io/ufprdown/reference/thesis_pdf.md).
 
 ## Usage
 
@@ -13,18 +15,18 @@ thesis_gitbook(...)
 
 - ...:
 
-  Argumentos adicionais passados para
+  Further arguments passed to
   [`gitbook`](https://pkgs.rstudio.com/bookdown/reference/gitbook.html).
 
 ## Value
 
-Uma página web gitbook
+A gitbook web page.
 
 ## Examples
 
 ``` r
 if (FALSE) { # \dontrun{
-# No cabeçalho YAML:
+# In the YAML header:
 # output:
 #   ufprdown::thesis_gitbook: default
 } # }

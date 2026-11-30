@@ -24,13 +24,13 @@ o fluxo de compilação e boas práticas de uso.
   automaticamente
 - **Dois modos de documento**: versão para **defesa** (espaçamento 1,5;
   sem ficha catalográfica, aprovação, dedicatória/agradecimentos) e
-  versão **final** (espaçamento simples; elementos pré-textuais
+  versão **final** (mesmo espaçamento 1,5; elementos pré-textuais
   completos)
 - **Tipos de documento**: Tese (doutorado), Dissertação (mestrado), TCC
   (bacharelado) e Qualificação, com `degree` e `course` configuráveis
 - **Capa** com imagem de fundo personalizável
-- **Bibliografia** com estilo de citação configurável (CSL) e
-  referências em português (apalike-ptbr)
+- **Bibliografia** no padrão ABNT/UFPR: citações pela NBR 10520:2023 e
+  referências pela NBR 6023:2018 (`csl/abnt-ufpr.csl`)
 
 ------------------------------------------------------------------------
 
@@ -40,6 +40,7 @@ O ufprdown depende dos pacotes **bookdown**, **knitr** e **rmarkdown**.
 Para instalar a partir do código-fonte ou do GitHub:
 
 ``` r
+
 # Dependências
 install.packages(c("bookdown", "knitr", "rmarkdown"))
 
@@ -54,7 +55,7 @@ remotes::install_github("evandeilton/ufprdown")
 **Requisitos de sistema:**
 
 - **R** ≥ 3.5.0  
-- **Pandoc** ≥ 2.0 ([pandoc.org](https://pandoc.org))  
+- **Pandoc** ≥ 2.19.1 ([pandoc.org](https://pandoc.org))  
 - **LaTeX Completo (FULL)**: Devido à enorme quantidade de pacotes LaTeX
   exigidos pela classe da UFPR (como bibliotecas avançadas de
   formatação, algoritmos e as fontes Times/Arial), **é estritamente
@@ -90,6 +91,7 @@ atalho **Ctrl+Shift+B**.
 usando as funções do **rmarkdown**:
 
 ``` r
+
 library(rmarkdown)
 # Cria um diretório com o skeleton do template "thesis"
 rmarkdown::draft(
@@ -106,6 +108,7 @@ Em seguida, edite o `index.Rmd` (ou o arquivo principal gerado, se o
 nome for outro) e compile com:
 
 ``` r
+
 library(bookdown)
 library(ufprdown)
 bookdown::render_book("index.Rmd", "ufprdown::thesis_pdf")
@@ -123,31 +126,32 @@ renomeado para **index.Rmd** (que é o arquivo principal esperado pelo
 Após criar um projeto com o template, você terá uma estrutura semelhante
 à seguinte:
 
-| Caminho                                                | Descrição                                                                 |
-|--------------------------------------------------------|---------------------------------------------------------------------------|
-| `index.Rmd`                                            | Arquivo principal: YAML da tese + introdução                              |
-| `00-abstract.Rmd`                                      | Resumo em português                                                       |
-| `00-foreignabstract.Rmd`                               | Abstract em inglês                                                        |
-| `00--prelim.Rmd`                                       | Elementos pré-textuais (versão HTML: dedicatória, agradecimentos, resumo) |
-| `01-chap1.Rmd` … `04-chap4.Rmd`                        | Capítulos do corpo                                                        |
-| `96-conclusion.Rmd`                                    | Conclusão                                                                 |
-| `97-references.Rmd`                                    | Referências bibliográficas                                                |
-| `98-appendix.Rmd`                                      | Apêndices                                                                 |
-| `99-anexo.Rmd`                                         | Anexos                                                                    |
-| `_bookdown.yml`                                        | Configuração do bookdown (ordem dos arquivos, rótulos em PT)              |
-| `template.tex`                                         | Template LaTeX (Pandoc → ppginf)                                          |
-| `ppginf.cls`                                           | Classe oficial PPGInf/UFPR (**não modificar**)                            |
-| `setup/packages.tex`                                   | Pacotes e comandos LaTeX adicionais                                       |
-| `setup/fundo-capa.png`                                 | Imagem de fundo da capa                                                   |
-| `bib/thesis.bib`, `bib/references.bib`, `bib/pkgs.bib` | Arquivos BibTeX                                                           |
-| `csl/apa.csl`                                          | Estilo de citação (CSL)                                                   |
-| `lista_siglas.tex`, `lista_simbolos.tex`               | Listas de siglas e símbolos                                               |
-| `apalike-ptbr.bst`                                     | Estilo bibliográfico (referências em PT-BR)                               |
+| Caminho | Descrição |
+|----|----|
+| `index.Rmd` | Arquivo principal: YAML da tese + introdução |
+| `00-abstract.Rmd` | Resumo em português |
+| `00-foreignabstract.Rmd` | Abstract em inglês |
+| `00--prelim.Rmd` | Elementos pré-textuais (versão HTML: dedicatória, agradecimentos, resumo) |
+| `01-chap1.Rmd` … `04-chap4.Rmd` | Capítulos do corpo |
+| `96-conclusion.Rmd` | Conclusão |
+| `97-references.Rmd` | Referências bibliográficas |
+| `98-appendix.Rmd` | Apêndices |
+| `99-anexo.Rmd` | Anexos |
+| `_bookdown.yml` | Configuração do bookdown (ordem dos arquivos, rótulos em PT) |
+| `template.tex` | Template LaTeX (Pandoc → ppginf) |
+| `ppginf.cls` | Classe LaTeX da UFPR (margens, capa, folha de rosto, numeração) |
+| `setup/abnt-ufpr.tex` | Legendas, listas de ilustrações, alíneas e linhas de fonte no padrão ABNT/UFPR |
+| `setup/packages.tex` | Pacotes e comandos LaTeX adicionais |
+| `setup/fundo-capa.png` | Imagem de fundo da capa |
+| `bib/thesis.bib`, `bib/references.bib`, `bib/pkgs.bib` | Arquivos BibTeX |
+| `csl/abnt-ufpr.csl` | Estilo de citações e referências ABNT/UFPR |
+| `lista_siglas.tex`, `lista_simbolos.tex` | Listas de siglas e símbolos |
+| `apalike-ptbr.bst` | Estilo bibliográfico (referências em PT-BR) |
 
-O **ppginf.cls** é uma cópia do template oficial do PPGInf/UFPR e contém
-os padrões de formatação da universidade (margens, capa, folha de rosto,
-listas, numeração). Personalizações devem ser feitas apenas no YAML, no
-`template.tex` ou em `setup/packages.tex`.
+O **ppginf.cls**, derivado da classe do PPGInf/UFPR, e o
+`setup/abnt-ufpr.tex` contêm os padrões do Manual de normalização de
+documentos científicos da UFPR (2ª ed., 2024). Personalizações devem ser
+feitas no YAML ou em `setup/packages.tex`.
 
 ------------------------------------------------------------------------
 
@@ -164,12 +168,18 @@ Gera o PDF da tese usando o template LaTeX da UFPR.
 **Argumentos principais:**
 
 - `toc`: incluir sumário (padrão `TRUE`)
-- `toc_depth`: profundidade do sumário (padrão 3)
-- `highlight`: estilo de destaque de sintaxe para código (`"default"`,
-  `"tango"`, `"pygments"`, etc.; use `NULL` para desativar)
+- `toc_depth`: número de níveis de seção no sumário (padrão 5, da seção
+  primária à quinária, como pede o manual)
+- `highlight`: estilo de destaque de sintaxe para código (padrão
+  `"monochrome"`, código em preto; `"default"`, `"tango"`, `"pygments"`,
+  etc.; use `NULL` para desativar)
+- `latex_engine`: apenas `"pdflatex"`; o template não compila com
+  XeLaTeX nem com LuaLaTeX
+- `citation_package`: apenas `"default"`; as citações são processadas
+  pelo pandoc com o estilo CSL, sem `natbib` ou `biblatex`
+- `pandoc_args`: argumentos adicionais para o pandoc
 - `...`: repassados a
   [`bookdown::pdf_book`](https://pkgs.rstudio.com/bookdown/reference/pdf_book.html)
-  (ex.: `latex_engine`)
 
 **Exemplo no YAML do `index.Rmd`:**
 
@@ -177,13 +187,14 @@ Gera o PDF da tese usando o template LaTeX da UFPR.
 output:
   ufprdown::thesis_pdf:
     toc: true
-    toc_depth: 3
+    toc_depth: 5
     latex_engine: pdflatex
 ```
 
 **Exemplo via console:**
 
 ``` r
+
 bookdown::render_book("index.Rmd", "ufprdown::thesis_pdf")
 ```
 
@@ -204,6 +215,7 @@ output:
 **Exemplo via console:**
 
 ``` r
+
 bookdown::render_book("index.Rmd", "ufprdown::thesis_gitbook")
 ```
 
@@ -217,6 +229,7 @@ output:
 ```
 
 ``` r
+
 bookdown::render_book("index.Rmd", "ufprdown::thesis_word")
 ```
 
@@ -230,6 +243,7 @@ output:
 ```
 
 ``` r
+
 bookdown::render_book("index.Rmd", "ufprdown::thesis_epub")
 ```
 
@@ -254,35 +268,34 @@ As opções abaixo descrevem em detalhes cada grupo de configuração.
 
 Estes são os campos básicos de identificação do trabalho:
 
-| Campo       | Descrição                                                | Exemplo                          |
-|-------------|----------------------------------------------------------|----------------------------------|
-| `author`    | Nome completo do autor                                   | `'José Evandeilton Lopes'`       |
-| `advisor`   | Orientador do trabalho                                   | `'Prof. Wagner Hugo Bonat, PhD'` |
-| `coadvisor` | Coorientador (opcional, remova ou comente se não houver) | `'Prof. Nome, Dr.'`              |
+| Campo | Descrição | Exemplo |
+|----|----|----|
+| `author` | Nome completo do autor | `'José Evandeilton Lopes'` |
+| `advisor` | Orientador do trabalho | `'Prof. Wagner Hugo Bonat, PhD'` |
+| `coadvisor` | Coorientador (opcional, remova ou comente se não houver) | `'Prof. Nome, Dr.'` |
 
 ### 2. Atributos da Instituição e Curso
 
-| Campo         | Descrição                        | Exemplo                             |
-|---------------|----------------------------------|-------------------------------------|
-| `institution` | Nome da instituição por extenso  | `'Universidade Federal do Paraná'`  |
-| `inst_short`  | Sigla da instituição             | `'UFPR'`                            |
-| `field`       | Área de concentração do programa | `'Métodos Numéricos em Engenharia'` |
-| `local`       | Cidade e estado da defesa        | `'Curitiba PR'`                     |
-| `date_year`   | Ano da defesa ou entrega         | `'2026'`                            |
-| `lang`        | Idioma principal do documento    | `'pt-BR'`                           |
+| Campo | Descrição | Exemplo |
+|----|----|----|
+| `institution` | Nome da instituição por extenso | `'Universidade Federal do Paraná'` |
+| `inst_short` | Sigla da instituição | `'UFPR'` |
+| `field` | Área de concentração do programa | `'Métodos Numéricos em Engenharia'` |
+| `local` | Cidade e estado da defesa | `'Curitiba PR'` |
+| `date_year` | Ano da defesa ou entrega | `'2026'` |
+| `lang` | Idioma principal do documento | `'pt-BR'` |
 
 ### 3. Classificação Acadêmica do Documento
 
 Estes campos definem o texto que aparecerá automaticamente na capa,
 folha de rosto e aprovação:
 
-| Campo      | Descrição                                                                                                 | Exemplo                                              |
-|------------|-----------------------------------------------------------------------------------------------------------|------------------------------------------------------|
-| `doc_type` | Tipo do trabalho                                                                                          | `'Tese'`, `'Dissertação'`, `'TCC'`, `'Qualificação'` |
-| `level`    | Nível acadêmico                                                                                           | `'doutorado'`, `'mestrado'`, `'bacharelado'`         |
-| `degree`   | Título / Grau que será obtido                                                                             | `'Doutor em Ciências'`, `'Mestre em ...'`            |
-| `course`   | Nome completo do programa/curso                                                                           | `'Programa de Pós-Graduação em ...'`                 |
-| `descr`    | Texto customizado para folha de rosto. Se omitido, o template o gera via `doc_type`, `degree` e `course`. |                                                      |
+| Campo | Descrição | Exemplo |
+|----|----|----|
+| `doc_type` | Tipo do trabalho | `'Tese'`, `'Dissertação'`, `'TCC'`, `'Qualificação'` |
+| `degree` | Título / Grau que será obtido | `'Doutor em Ciências'`, `'Mestre em ...'` |
+| `course` | Nome completo do programa/curso | `'Programa de Pós-Graduação em ...'` |
+| `descr` | Texto customizado para folha de rosto. Se omitido, o template o gera via `doc_type`, `degree` e `course`. |  |
 
 ### 4. Controle de Versão (Defesa vs. Final)
 
@@ -309,27 +322,30 @@ dedication: |
 
 ### 5. Conteúdo Textual Específico
 
-| Campo             | Descrição                                                             |
-|-------------------|-----------------------------------------------------------------------|
-| `title`           | Título completo do trabalho (pode ser multilinha usando `>`)          |
-| `abstract`        | O resumo em português (por padrão, puxa do arquivo `00-abstract.Rmd`) |
-| `foreignabstract` | O abstract em inglês (puxa do arquivo `00-foreignabstract.Rmd`)       |
-| `palavras-chave`  | Lista de palavras-chave em Português                                  |
-| `keywords`        | Lista de palavras-chave em Inglês                                     |
-| `dedication`      | Texto da dedicatória (visível apenas na versão final)                 |
-| `thanks`          | Texto dos agradecimentos (visível apenas na versão final)             |
+| Campo | Descrição |
+|----|----|
+| `title` | Título completo do trabalho (pode ser multilinha usando `>`) |
+| `abstract` | O resumo em português (por padrão, puxa do arquivo `00-abstract.Rmd`) |
+| `foreignabstract` | O abstract em inglês (puxa do arquivo `00-foreignabstract.Rmd`) |
+| `palavras-chave` | Lista de palavras-chave em Português |
+| `keywords` | Lista de palavras-chave em Inglês |
+| `dedication` | Texto da dedicatória (visível apenas na versão final) |
+| `thanks` | Texto dos agradecimentos (visível apenas na versão final) |
 
 ### 6. Design e Bibliografia
 
-| Campo                  | Descrição                                                                                                                                              |
-|------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `font-family`          | Tipo de fonte da redação do trabalho (`'Times New Roman'` ou `'Arial'`). Padrão: `'Times New Roman'`                                                   |
-| `coverimage`           | Caminho da imagem de fundo da capa (padrão: `'setup/fundo-capa.png'`)                                                                                  |
-| `element_names_up`     | Define rótulos textuais principais (Figura, Tabela, Apêndice, Anexo, Sumário, Bibliografia, Listas) em caixa alta. Valores: `true` (padrão) ou `false` |
-| `fig_caption_position` | Define a posição da legenda das imagens e gráficos. Valores: `'top'` ou `'bottom'`                                                                     |
-| `bibliography`         | Lista de arquivos `.bib` contendo as referências (ex: `["bib/thesis.bib", "bib/references.bib"]`).                                                     |
-| `csl`                  | Estilo de citação. O padrão é APA (`csl/apa.csl`), mas você pode usar outros (ex: ABNT).                                                               |
-| `link-citations`       | `yes` ou `no`. Define se as citações no texto serão links clicáveis para as referências.                                                               |
+| Campo | Descrição |
+|----|----|
+| `font-family` | Tipo de fonte da redação do trabalho (`'Times New Roman'` ou `'Arial'`). Padrão: `'Times New Roman'` |
+| `coverimage` | Caminho da imagem de fundo da capa (padrão: `'setup/fundo-capa.png'`) |
+| `element_names_up` | Prefixo das legendas e das entradas das listas em caixa alta, “FIGURA 1” (`true`, padrão), ou só com a inicial, “Figura 1” (`false`). Sumário, listas, referências, apêndices e anexos ficam sempre em maiúsculas |
+| `title_en` | Título em inglês, impresso na página do abstract |
+| `numbering_by_chapter` | `true` numera figuras, tabelas e quadros por capítulo; o padrão é a sequência única |
+| `line_stretch` | Fator de entrelinha do texto; sem o campo, usa 1,5 |
+| `data_doi` | DOI dos dados de pesquisa depositados na Base de Dados Científicos da UFPR |
+| `bibliography` | Lista de arquivos `.bib` contendo as referências (ex: `["bib/thesis.bib", "bib/references.bib"]`). |
+| `csl` | Estilo de citação. O padrão é ABNT/UFPR (`csl/abnt-ufpr.csl`). |
+| `link-citations` | `yes` ou `no`. Define se as citações no texto serão links clicáveis para as referências. |
 
 ------------------------------------------------------------------------
 
@@ -367,6 +383,7 @@ gerado ao Pandoc e ao motor LaTeX.
 2.  **No console R**, a partir do diretório do projeto:
 
 ``` r
+
 library(bookdown)
 library(ufprdown)
 
@@ -382,6 +399,11 @@ render_book("index.Rmd", "ufprdown::thesis_epub")
 Os artefatos são gravados em `_book/` (nome do livro definido por
 `book_filename` em `_bookdown.yml`).
 
+Além de `_book/`, a compilação deixa na pasta do projeto as figuras em
+`images/` e, quando o LaTeX emite avisos, o arquivo `.log`. Em um
+repositório Git, inclua no `.gitignore`: `_book/`, `_bookdown_files/`,
+`images/` e `*.log`.
+
 ------------------------------------------------------------------------
 
 ## Referências cruzadas e elementos textuais
@@ -396,6 +418,7 @@ definições, etc.
 
 &nbsp;
 
+
     ``` r
     # código que gera o gráfico
     ```
@@ -404,13 +427,24 @@ definições, etc.
 
 ### Tabelas e quadros
 
-- Use `kable()` (ou equivalente) com `caption` e um identificador de
-  tabela/quadro. Para nota explicativa, use um parágrafo seguinte no
-  texto (ex.: *Nota:* Fonte: …), pois `^[]` no caption pode causar
-  problemas no LaTeX.
+- Use `kable()` (ou equivalente) com `caption` e o rótulo do bloco de
+  código como identificador. Logo depois do bloco, escreva as linhas
+  `\fonte{O autor (2026).}` e, se houver, `\nota{...}` e
+  `\legenda{...}`, nesta ordem; não use `^[]` no `caption`.
 
 - Referência: `A Tabela \@ref(tab:label) ...` ou
-  `O Quadro \@ref(qua:label) ...`.
+  `O Quadro \@ref(tab:label) ...`; tabelas e quadros usam o mesmo
+  prefixo `tab:`.
+
+- Tabela na largura do texto: troque `tabular` por `tabelalarga`, com a
+  mesma especificação de colunas; a tabela ocupa toda a largura e
+  continua alinhada à margem esquerda.
+
+- Tabela em mais de uma página: escreva um `longtable` com
+  `\cabecalhotabela{tab:label}{Título}{cabeçalho}`, que repete o título
+  e o cabeçalho com “(continua)”, “(continuação)” e “(conclusão)”. A
+  opção `repeat_header` do `kableExtra` imprime “(continued)” e não
+  atende ao manual.
 
 ### Equações
 
@@ -442,6 +476,10 @@ definições, etc.
   parênteses). A lista de referências é gerada a partir dos arquivos em
   `bibliography` e do estilo definido em `csl`.
 
+- Em uma citação de várias obras, `[ver @autor2020, p. 3; @outro2018]`,
+  elas saem em ordem alfabética e, para o mesmo autor, cronológica; o
+  prefixo acompanha a obra a que pertence.
+
 ------------------------------------------------------------------------
 
 ## Apêndices e anexos
@@ -470,15 +508,15 @@ definições, etc.
 
 ## Resumo rápido
 
-| Objetivo             | Ação                                                                                                    |
-|----------------------|---------------------------------------------------------------------------------------------------------|
-| Criar projeto        | RStudio: New Project → Tese UFPR; ou `rmarkdown::draft(..., template = "thesis", package = "ufprdown")` |
-| Gerar PDF            | `render_book("index.Rmd", "ufprdown::thesis_pdf")` ou Build Book no RStudio                             |
-| Versão defesa        | `final_mode: false`                                                                                     |
-| Versão final         | `final_mode: true`; preencher `thanks`/`dedication` sem `\|` no início das linhas                       |
-| Dissertação/TCC      | Ajustar `doc_type`, `level`, `degree` e `course` no YAML                                                |
-| Referências cruzadas | `\@ref(fig:...)`, `\@ref(tab:...)`, `\@ref(eq:...)`, `\@ref(thm:...)`, etc.                             |
-| Citações             | `@chave` ou `[@chave]`; `bibliography` e `csl` no YAML                                                  |
+| Objetivo | Ação |
+|----|----|
+| Criar projeto | RStudio: New Project → Tese UFPR; ou `rmarkdown::draft(..., template = "thesis", package = "ufprdown")` |
+| Gerar PDF | `render_book("index.Rmd", "ufprdown::thesis_pdf")` ou Build Book no RStudio |
+| Versão defesa | `final_mode: false` |
+| Versão final | `final_mode: true`; preencher `thanks`/`dedication` sem `\|` no início das linhas |
+| Dissertação/TCC | Ajustar `doc_type`, `degree` e `course` no YAML |
+| Referências cruzadas | `\@ref(fig:...)`, `\@ref(tab:...)`, `\@ref(eq:...)`, `\@ref(thm:...)`, etc. |
+| Citações | `@chave` ou `[@chave]`; `bibliography` e `csl` no YAML |
 
 ------------------------------------------------------------------------
 
@@ -491,8 +529,8 @@ entregar a abstração completa do template LaTeX do **PPGInf/UFPR**.
 e é mantida pelo **Prof. Carlos A. Maziero** (`maziero@inf.ufpr.br`). -
 Suas fontes originais, históricos e instruções em LaTeX puro podem ser
 encontradas em sua [página no
-Wiki](http://wiki.inf.ufpr.br/maziero/doku.php?id=software:latex) e no
-repositório do [GitLab C3SL](https://gitlab.c3sl.ufpr.br/maziero/tese).
+Wiki](https://wiki.inf.ufpr.br/maziero/doku.php?id=software:latex) e no
+repositório do [GitLab C3SL](https://git.c3sl.ufpr.br/maziero/tese).
 
 **Aprimoramentos do pacote:** O *ufprdown* abstrai a complexidade do
 LaTeX e resolve automatizadamente através da linguagem R e do Pandoc

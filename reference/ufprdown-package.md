@@ -29,6 +29,7 @@ New Directory \> Tese UFPR*
 
 Ou compile diretamente via console R:
 
+
     bookdown::render_book("index.Rmd", "ufprdown::thesis_pdf")
 
 ## Campos YAML
@@ -72,17 +73,13 @@ Os seguintes campos estão disponíveis no cabeçalho YAML:
   Tipo de documento: Tese, Dissertação, Trabalho de Conclusão de Curso
   ou Qualificação
 
-- level:
-
-  Nível: doutorado ou mestrado
-
 - descr:
 
   Descrição para folha de rosto
 
-- doc_mode:
+- final_mode:
 
-  Versão: defesa ou final
+  Versão: `false` para a defesa, `true` para a final
 
 - coverimage:
 
@@ -100,9 +97,19 @@ Os seguintes campos estão disponíveis no cabeçalho YAML:
 
   Palavras-chave em inglês
 
+## See also
+
+Useful links:
+
+- <https://evandeilton.github.io/ufprdown/>
+
 ## Author
 
 **Maintainer**: José Evandeilton Lopes <evandeilton@gmail.com>
+
+Authors:
+
+- José Evandeilton Lopes <evandeilton@gmail.com>
 
 Other contributors:
 
